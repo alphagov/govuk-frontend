@@ -170,7 +170,7 @@ describe('Password input', () => {
       expect($component.attr('data-i18n.show-password')).toBe('Datguddia')
       expect($component.attr('data-i18n.hide-password')).toBe('Cuddio')
       expect($component.attr('data-i18n.show-password-aria-label')).toBe(
-        'Datgelu cyfrinair'
+        'Datguddia cyfrinair'
       )
       expect($component.attr('data-i18n.hide-password-aria-label')).toBe(
         'Cuddio cyfrinair'
