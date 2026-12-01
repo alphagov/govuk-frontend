@@ -39,15 +39,24 @@
     }
   }
 
-  // Don't allow overflow when printing, as this cuts off the pane's contents
   @media print {
+    // Hide overflow indicators
     .govuk-scroll-pane--overflow-left::before,
     .govuk-scroll-pane--overflow-right::after {
       display: none;
     }
 
     .govuk-scroll-pane__content[tabindex] {
+      // Don't allow overflow when printing, as this cuts off the pane's contents
       overflow-x: visible;
+
+      // Chromium and Safari will still allow elements wider than the paper size
+      // to be cut off, so try and coerce child elements to not extend past the
+      // width of the container
+      > * {
+        max-width: 100%;
+        height: auto;
+      }
     }
   }
 }
