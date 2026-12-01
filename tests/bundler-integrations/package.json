@@ -25,7 +25,7 @@
     "govuk-frontend": "*",
     "rollup": "^4.67.4",
     "terser-webpack-plugin": "^5.3.16",
-    "vite": "^8.3.5",
+    "vite": "^8.3.8",
     "webpack": "^5.112.2",
     "webpack-cli": "^7.3.1"
   }
