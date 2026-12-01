@@ -57,6 +57,6 @@
     "puppeteer": "^24.43.1",
     "rollup": "^4.67.4",
     "sassdoc": "^2.7.4",
-    "supertest": "^7.3.1"
+    "supertest": "^7.3.2"
   }
 }
