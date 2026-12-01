@@ -52,6 +52,14 @@
     touch-action: manipulation;
   }
 
+  // Specify the colour of the radio ring and button as input-border directly
+  // These elements naturally inherit text-colour from govuk-label, so we need
+  // to explicitly set the colour on these pseudo elements
+  .govuk-radios__label::before,
+  .govuk-radios__label::after {
+    color: base.govuk-functional-colour(input-border);
+  }
+
   // ( ) Radio ring
   .govuk-radios__label::before {
     content: "";

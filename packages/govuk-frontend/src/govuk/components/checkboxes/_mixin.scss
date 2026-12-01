@@ -47,6 +47,14 @@
     touch-action: manipulation;
   }
 
+  // Specify the colour of the check box and mark as input-border directly
+  // These elements naturally inherit text-colour from govuk-label, so we need
+  // to explicitly set the colour on these pseudo elements
+  .govuk-checkboxes__label::before,
+  .govuk-checkboxes__label::after {
+    color: base.govuk-functional-colour(input-border);
+  }
+
   // [ ] Check box
   .govuk-checkboxes__label::before {
     content: "";
