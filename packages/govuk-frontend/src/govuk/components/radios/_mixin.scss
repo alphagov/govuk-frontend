@@ -71,7 +71,13 @@
     height: $govuk-radios-size;
     border: base.$govuk-border-width-form-element solid currentcolor;
     border-radius: 50%;
-    background: transparent;
+    background: base.govuk-functional-colour(body-background);
+
+    // Set element background to Field in forced colors mode to be consistent
+    // with other inputs
+    @media screen and (forced-colors: active) {
+      background-color: Field;
+    }
   }
 
   //  •  Radio button
@@ -95,6 +101,12 @@
     border-radius: 50%;
     opacity: 0;
     background: currentcolor;
+
+    // Set element color to FieldText in forced colors mode to be consistent
+    // with other inputs
+    @media screen and (forced-colors: active) {
+      color: FieldText;
+    }
   }
 
   .govuk-radios__hint {

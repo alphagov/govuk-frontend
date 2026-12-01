@@ -65,7 +65,13 @@
     width: $govuk-checkboxes-size;
     height: $govuk-checkboxes-size;
     border: base.$govuk-border-width-form-element solid currentcolor;
-    background: transparent;
+    background-color: base.govuk-functional-colour(body-background);
+
+    // Set element background to Field in forced colors mode to be consistent
+    // with other inputs
+    @media screen and (forced-colors: active) {
+      background-color: Field;
+    }
   }
 
   // ✔ Check mark
@@ -91,6 +97,12 @@
     border-top-color: transparent;
     opacity: 0;
     background: transparent;
+
+    // Set element color to FieldText in forced colors mode to be consistent
+    // with other inputs
+    @media screen and (forced-colors: active) {
+      color: FieldText;
+    }
   }
 
   .govuk-checkboxes__hint {
