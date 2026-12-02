@@ -52,6 +52,14 @@
     touch-action: manipulation;
   }
 
+  // Specify the colour of the radio ring and button as input-border directly
+  // These elements naturally inherit text-colour from govuk-label, so we need
+  // to explicitly set the colour on these pseudo elements
+  .govuk-radios__label::before,
+  .govuk-radios__label::after {
+    color: base.govuk-functional-colour(input-border);
+  }
+
   // ( ) Radio ring
   .govuk-radios__label::before {
     content: "";
@@ -63,7 +71,13 @@
     height: $govuk-radios-size;
     border: base.$govuk-border-width-form-element solid currentcolor;
     border-radius: 50%;
-    background: transparent;
+    background: base.govuk-functional-colour(body-background);
+
+    // Set element background to Field in forced colors mode to be consistent
+    // with other inputs
+    @media screen and (forced-colors: active) {
+      background-color: Field;
+    }
   }
 
   //  •  Radio button
@@ -87,6 +101,12 @@
     border-radius: 50%;
     opacity: 0;
     background: currentcolor;
+
+    // Set element color to FieldText in forced colors mode to be consistent
+    // with other inputs
+    @media screen and (forced-colors: active) {
+      color: FieldText;
+    }
   }
 
   .govuk-radios__hint {
