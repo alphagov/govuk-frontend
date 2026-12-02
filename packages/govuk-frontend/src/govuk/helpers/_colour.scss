@@ -213,7 +213,9 @@ $_govuk-colours-organisations-aliases: (
 
 /// Get the colour for a government organisation
 ///
-/// @param {String} $organisation - Organisation name, lowercase, hyphenated
+/// @param {String} $organisation - Organisation name, lowercase, hyphenated.
+///   You can see a list of possible organisation names in the
+///   [`$govuk-colours-organisations` Sass map](#govuk-colours-organisations).
 /// @param {Boolean} $contrast-safe [true] - By default a version of the colour
 ///   will be returned which has a minimum 4.5:1 contrast ratio when used with
 ///   white, as per the WCAG 2.1 Level AA guidelines. If you want to use the
