@@ -86,9 +86,9 @@ $govuk-typography-scale: (
   27: (
     // Made same as 24 on mobile (consider deprecating this size)
     null: (
-        font-size: 21px,
-        line-height: 25px
-      ),
+      font-size: 21px,
+      line-height: 25px
+    ),
     tablet: (
       font-size: 27px,
       line-height: 30px
@@ -101,9 +101,9 @@ $govuk-typography-scale: (
   24: (
     // Bump up mobile size from 18/20 to 21/25
     null: (
-        font-size: 21px,
-        line-height: 25px
-      ),
+      font-size: 21px,
+      line-height: 25px
+    ),
     tablet: (
       font-size: 24px,
       line-height: 30px
@@ -116,9 +116,9 @@ $govuk-typography-scale: (
   19: (
     // Stay at 19/25 at all sizes
     null: (
-        font-size: 19px,
-        line-height: 25px
-      ),
+      font-size: 19px,
+      line-height: 25px
+    ),
     print: (
       font-size: 14pt,
       line-height: 1.15
@@ -127,9 +127,9 @@ $govuk-typography-scale: (
   16: (
     // Stay at 16/20 at all sizes
     null: (
-        font-size: 16px,
-        line-height: 20px
-      ),
+      font-size: 16px,
+      line-height: 20px
+    ),
     print: (
       font-size: 14pt,
       line-height: 1.2
