@@ -121,15 +121,15 @@
 @mixin govuk-link-style-error {
   &:link,
   &:visited {
-    color: govuk-functional-colour(error);
+    color: govuk-functional-colour(error-link);
   }
 
   &:hover {
-    color: govuk-colour("red", $variant: "shade-50");
+    color: govuk-functional-colour(error-link-hover);
   }
 
   &:active {
-    color: govuk-functional-colour(error);
+    color: govuk-functional-colour(error-link);
   }
 
   // When focussed, the text colour needs to be darker to ensure that colour
@@ -158,15 +158,15 @@
 @mixin govuk-link-style-success {
   &:link,
   &:visited {
-    color: govuk-functional-colour(success);
+    color: govuk-functional-colour(success-link);
   }
 
   &:hover {
-    color: govuk-colour("green", $variant: "shade-50");
+    color: govuk-functional-colour(success-link-hover);
   }
 
   &:active {
-    color: govuk-functional-colour(success);
+    color: govuk-functional-colour(success-link);
   }
 
   // When focussed, the text colour needs to be darker to ensure that colour

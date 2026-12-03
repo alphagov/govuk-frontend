@@ -14,6 +14,16 @@ We made this change in [pull request #7687: Allow functional colours to referenc
 
 ### Recommended changes
 
+#### Use `error-link`, `error-link-hover`, `success-link`, `success-link-hover` for error and success links
+
+We've introduced new functional colours to represent the colour of error and success links.
+
+If you were using the `error` or `success` colour to match our error or success links colour, or using hardcoded colours to match their hover colours, we recommend you now use these new functional colours.
+
+If you were using our `.govuk-link--error` and `.govuk-link--success` classes, or the `govuk-link-style-error` and `govuk-link-style-success` Sass mixins, these functional colours will automatically be used.
+
+We made this change in [pull request #7709: Add functional colours for success and error links](https://github.com/alphagov/govuk-frontend/pull/7709).
+
 #### Use `secondary-background` Functional colour when you need more emphasis against `body-background`
 
 We've introduced a new `secondary-background` Functional colour (black tint-95) when you need more emphasis against `body-background`.

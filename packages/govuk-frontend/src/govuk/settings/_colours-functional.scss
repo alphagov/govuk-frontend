@@ -95,6 +95,22 @@ $govuk-default-functional-colours: (
     "link-active": (
       name: "black"
     ),
+    // Error links (on white)
+    "error-link": (
+        ref: "error"
+      ),
+    "error-link-hover": (
+      name: "red",
+      variant: "shade-50"
+    ),
+    // Success links (on white)
+    "success-link": (
+        ref: "success"
+      ),
+    "success-link-hover": (
+      name: "green",
+      variant: "shade-50"
+    ),
     // 'Surfaces' are our name for components that have different colour
     // palettes to typical page content. This is the generic surface.
     "surface-background": (
