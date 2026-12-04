@@ -27,64 +27,64 @@ $govuk-default-functional-colours: (
     // Alias `surface-background` for the purposes of making the
     // Footer and Cookie banner components merge seamlessly with the template.
     "template-background": (
-        ref: "surface-background"
-      ),
+      ref: "surface-background"
+    ),
     "body-background": (
       name: "white"
     ),
     // Used for more emphasis against body-background
     "secondary-background": (
-        name: "black",
-        variant: "tint-95"
-      ),
+      name: "black",
+      variant: "tint-95"
+    ),
     // Use 'true black' to avoid printers using colour ink to print body text
     "print-text": #000000,
     // Used in for example 'muted' text and help text.
     "secondary-text": (
-        name: "black",
-        variant: "tint-25"
-      ),
+      name: "black",
+      variant: "tint-25"
+    ),
     // Used for outline (and background, where appropriate) when interactive
     // elements (links, form controls) have keyboard focus.
     "focus": (
-        name: "yellow"
-      ),
+      name: "yellow"
+    ),
     // Ensure that the contrast between the text and background colour passes
     // WCAG Level AA contrast requirements.
     "focus-text": (
-        name: "black"
-      ),
+      name: "black"
+    ),
     // Used to highlight error messages and form controls in an error state
     "error": (
-        name: "red"
-      ),
+      name: "red"
+    ),
     // Used to highlight info messages, banners, and panels
     "info": (
-        name: "blue"
-      ),
+      name: "blue"
+    ),
     // Used to highlight success messages and banners
     "success": (
-        name: "green"
-      ),
+      name: "green"
+    ),
     // Used in for example borders, separators, rules and keylines.
     "border": (
-        name: "black",
-        variant: "tint-80"
-      ),
+      name: "black",
+      variant: "tint-80"
+    ),
     // Used for form inputs and controls
     "input-border": (
-        name: "black"
-      ),
+      name: "black"
+    ),
     // Used for hover states on form controls
     "hover": (
-        name: "black",
-        variant: "tint-80"
-      ),
+      name: "black",
+      variant: "tint-80"
+    ),
     // Standard links (on white)
     "link": (
-        name: "blue",
-        variant: "shade-10"
-      ),
+      name: "blue",
+      variant: "shade-10"
+    ),
     "link-visited": (
       name: "purple"
     ),
@@ -114,9 +114,9 @@ $govuk-default-functional-colours: (
     // 'Surfaces' are our name for components that have different colour
     // palettes to typical page content. This is the generic surface.
     "surface-background": (
-        name: "blue",
-        variant: "tint-95"
-      ),
+      name: "blue",
+      variant: "tint-95"
+    ),
     "surface-text": (
       name: "black"
     ),
