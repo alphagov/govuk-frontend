@@ -1,21 +1,36 @@
+import { ConfigurableComponent } from '../../common/configuration.mjs'
+import { createElement } from '../../common/create-element.mjs'
 import { formatErrorMessage } from '../../common/index.mjs'
-import { Component } from '../../component.mjs'
 import { ElementError, SupportError } from '../../errors/index.mjs'
+import { I18n } from '../../i18n.mjs'
 
 /**
  * ScrollPane component
  *
  * @preserve
+ * @augments ConfigurableComponent<ScrollPaneConfig>
  */
-export class ScrollPane extends Component {
+export class ScrollPane extends ConfigurableComponent {
+  /** @private */
+  i18n
+
   /** @private */
   $content
 
+  /** @private */
+  $leftButton
+
+  /** @private */
+  $rightButton
+
   /**
    * @param {Element | null} $root - HTML element to use for scroll pane
+   * @param {ScrollPaneConfig} [config] - ScrollPane config
    */
-  constructor($root) {
-    super($root)
+  constructor($root, config = {}) {
+    super($root, config)
+
+    this.i18n = new I18n(this.config.i18n)
 
     // Check for the existence of the content element
     const $content = this.$root.querySelector('.govuk-scroll-pane__content')
@@ -50,6 +65,29 @@ export class ScrollPane extends Component {
         this.unmakeScrollable(entry.target)
       }
     })
+
+    // Create left scroll indicator/button
+    // Create "Show all" button and set attributes
+    this.$leftButton = createElement('button', {
+      type: 'button',
+      class: 'govuk-scroll-pane__left'
+    })
+    this.$leftButton.textContent = this.i18n.t('scrollLeft')
+    this.$leftButton.addEventListener('click', () => {
+      this.$content.scrollLeft -= 100
+    })
+    this.$root.appendChild(this.$leftButton)
+
+    // Create right scroll indicator/button
+    this.$rightButton = createElement('button', {
+      type: 'button',
+      class: 'govuk-scroll-pane__right'
+    })
+    this.$rightButton.textContent = this.i18n.t('scrollRight')
+    this.$rightButton.addEventListener('click', () => {
+      this.$content.scrollLeft += 100
+    })
+    this.$root.appendChild(this.$rightButton)
 
     // Add the element passed to the module to the ResizeObserver
     scrollPaneResizeObserver.observe(this.$content)
@@ -136,4 +174,55 @@ export class ScrollPane extends Component {
    * Name for the component used when initialising using data-module attributes.
    */
   static moduleName = 'govuk-scroll-pane'
+
+  /**
+   * ScrollPane default config
+   *
+   * @see {@link ScrollPaneConfig}
+   * @constant
+   * @type {ScrollPaneConfig}
+   */
+  static defaults = Object.freeze({
+    i18n: {
+      scrollLeft: 'Scroll left',
+      scrollRight: 'Scoll right'
+    }
+  })
+
+  /**
+   * ScrollPane config schema
+   *
+   * @constant
+   * @satisfies {Schema<ScrollPaneConfig>}
+   */
+  static schema = Object.freeze({
+    properties: {
+      i18n: { type: 'object' }
+    }
+  })
 }
+
+/**
+ * ScrollPane config
+ *
+ * @see {@link ScrollPane.defaults}
+ * @typedef {object} ScrollPaneConfig
+ * @property {ScrollPaneTranslations} [i18n=ScrollPane.defaults.i18n] - ScrollPane translations
+ */
+
+/**
+ * ScrollPane translations
+ *
+ * @see {@link ScrollPane.defaults.i18n}
+ * @typedef {object} ScrollPaneTranslations
+ *
+ * Messages used by the component for the labels of its buttons.
+ * @property {string} [scrollLeft] - The text content for the left overflow
+ *   indicator button.
+ * @property {string} [scrollRight] - The text content for the right overflow
+ *   indicator button.
+ */
+
+/**
+ * @import { Schema } from '../../common/configuration.mjs'
+ */
