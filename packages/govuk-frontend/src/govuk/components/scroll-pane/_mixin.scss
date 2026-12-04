@@ -6,24 +6,32 @@
     position: relative;
   }
 
-  .govuk-scroll-pane--overflow-left::before,
-  .govuk-scroll-pane--overflow-right::after {
-    content: "";
-    display: block;
+  .govuk-scroll-pane__left,
+  .govuk-scroll-pane__right {
+    display: none;
     position: absolute;
     top: 0;
     bottom: 0;
     width: 20px;
     height: 100%;
+    border: none;
     background-color: rgba(255, 0, 0, 0.8);
   }
 
-  .govuk-scroll-pane--overflow-left::before {
+  .govuk-scroll-pane__left {
     left: 0;
   }
 
-  .govuk-scroll-pane--overflow-right::after {
+  .govuk-scroll-pane__right {
     right: 0;
+  }
+
+  .govuk-scroll-pane--overflow-left .govuk-scroll-pane__left {
+    display: block;
+  }
+
+  .govuk-scroll-pane--overflow-right .govuk-scroll-pane__right {
+    display: block;
   }
 
   // This element surrounds the original content and provides the actual
@@ -41,8 +49,8 @@
 
   @media print {
     // Hide overflow indicators
-    .govuk-scroll-pane--overflow-left::before,
-    .govuk-scroll-pane--overflow-right::after {
+    .govuk-scroll-pane__left,
+    .govuk-scroll-pane__right {
       display: none;
     }
 
