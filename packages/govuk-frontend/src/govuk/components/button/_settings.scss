@@ -8,6 +8,12 @@
 ///
 /// @type Colour
 /// @access public
+/// @deprecated
+///     When setting `$govuk-button-background-colour` instead update the [functional colour map](https://frontend.design-system.service.gov.uk/sass-api-reference/#govuk-functional-colours)
+///     e.g. update `$govuk-button-background-colour: blue` to `$govuk-functional-colours: ( button: blue )`;
+///
+///     When referencing `$govuk-button-background-colour`, e.g. `background: $govuk-button-background-colour`,
+///     instead use `background: govuk-functional-colour(button)`.
 
 $govuk-button-background-colour: helpers.govuk-functional-colour(button) !default;
 
@@ -15,6 +21,12 @@ $govuk-button-background-colour: helpers.govuk-functional-colour(button) !defaul
 ///
 /// @type Colour
 /// @access public
+/// @deprecated
+///     When setting `$govuk-button-text-colour` instead update the [functional colour map](https://frontend.design-system.service.gov.uk/sass-api-reference/#govuk-functional-colours)
+///     e.g. update `$govuk-button-text-colour: white` to `$govuk-functional-colours: ( button-text: white )`;
+///
+///     When referencing `$govuk-button-text-colour`, e.g. `color: $govuk-button-text-colour`,
+///     instead use `color: govuk-functional-colour(button-text)`.
 
 $govuk-button-text-colour: helpers.govuk-functional-colour(button-text) !default;
 
@@ -22,6 +34,12 @@ $govuk-button-text-colour: helpers.govuk-functional-colour(button-text) !default
 ///
 /// @type Colour
 /// @access public
+/// @deprecated
+///     When setting `$govuk-inverse-button-background-colour` instead update the [functional colour map](https://frontend.design-system.service.gov.uk/sass-api-reference/#govuk-functional-colours)
+///     e.g. update `$govuk-inverse-button-background-colour: white` to `$govuk-functional-colours: ( inverse-button: white )`;
+///
+///     When referencing `$govuk-inverse-button-background-colour`, e.g. `background: $govuk-inverse-button-background-colour`,
+///     instead use `background: govuk-functional-colour(button)`.
 
 $govuk-inverse-button-background-colour: helpers.govuk-functional-colour(inverse-button) !default;
 
@@ -29,5 +47,11 @@ $govuk-inverse-button-background-colour: helpers.govuk-functional-colour(inverse
 ///
 /// @type Colour
 /// @access public
+/// @deprecated
+///     When setting `$govuk-inverse-button-text-colour` instead update the [functional colour map](https://frontend.design-system.service.gov.uk/sass-api-reference/#govuk-functional-colours)
+///     e.g. update `$govuk-inverse-button-text-colour: blue` to `$govuk-functional-colours: ( inverse-button-text: blue )`;
+///
+///     When referencing `$govuk-inverse-button-text-colour`, e.g. `color: $govuk-inverse-button-text-colour`,
+///     instead use `color: govuk-functional-colour(inverse-button-text)`.
 
 $govuk-inverse-button-text-colour: helpers.govuk-functional-colour(inverse-button-text) !default;
