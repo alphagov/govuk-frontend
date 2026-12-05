@@ -104,6 +104,10 @@ We've made fixes to GOV.UK Frontend in the following pull requests:
 - [#7704: Use input-border for colour of checkbox and radio input elements](https://github.com/alphagov/govuk-frontend/pull/7704)
 - [#7713: Add OPMC to organisation colour palette](https://github.com/alphagov/govuk-frontend/pull/7713)
 
+We've made fixes to GOV.UK Frontend in the following pull requests:
+
+- [#7716: Stop screen readers announcing the dash in the Tabs list](https://github.com/alphagov/govuk-frontend/pull/7716)
+
 ## v6.6.0 (Feature release)
 
 To install this version with npm, run `npm install govuk-frontend@6.6.0`. You can also find more information about [how to stay up to date](https://frontend.design-system.service.gov.uk/staying-up-to-date/#updating-to-the-latest-version) in our documentation.
