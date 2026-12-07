@@ -1,4 +1,5 @@
 @use "../../base";
+@use "sass:color";
 
 /// @access private
 @mixin styles {
@@ -13,17 +14,40 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 20px;
+    width: 15px;
     height: 100%;
-    background-color: rgba(255, 0, 0, 0.8);
+    border: 0 solid;
+    border-color: base.govuk-colour("black", "tint-80");
+    pointer-events: none;
+    background-color: color.change(base.govuk-colour("black"), $alpha: 10%);
+
+    @media #{base.govuk-from-breakpoint(tablet)} {
+      width: 20px;
+    }
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+    }
   }
 
   .govuk-scroll-pane--overflow-left::before {
     left: 0;
+    border-left-width: 5px;
+
+    @media (forced-colors: active) {
+      border-right-width: 1px;
+      border-right-style: dashed;
+    }
   }
 
   .govuk-scroll-pane--overflow-right::after {
     right: 0;
+    border-right-width: 5px;
+
+    @media (forced-colors: active) {
+      border-left-width: 1px;
+      border-left-style: dashed;
+    }
   }
 
   // This element surrounds the original content and provides the actual
