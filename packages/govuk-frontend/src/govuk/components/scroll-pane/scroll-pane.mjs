@@ -112,11 +112,16 @@ export class ScrollPane extends Component {
    * @param {Element} $element - HTML element to watch the scroll position of
    */
   watchScrollPosition($element) {
-    // How far the element is horizontally scrolled
-    // This is rounded to the floor as it can be a subpixel value, but the
-    // properties we compare it against (scrollWidth and clientWidth) don't
-    // return subpixel values.
-    const scrollLeft = Math.floor($element.scrollLeft)
+    // How far the element is horizontally scrolled. This is rounded as it can
+    // be a subpixel value, but the properties we compare it against
+    // (scrollWidth and clientWidth) don't return subpixel values.
+    const scrollLeft = Math.round($element.scrollLeft)
+    const scrollLeftMax = $element.scrollWidth - $element.clientWidth
+
+    console.log({
+      scrollLeft,
+      scrollLeftMax: $element.scrollWidth - $element.clientWidth
+    })
 
     // If scrollLeft isn't 0, content is overflowing to the left
     this.$root.classList.toggle(
@@ -128,7 +133,7 @@ export class ScrollPane extends Component {
     // overflowing to the right
     this.$root.classList.toggle(
       'govuk-scroll-pane--overflow-right',
-      scrollLeft !== $element.scrollWidth - $element.clientWidth
+      scrollLeft < scrollLeftMax
     )
   }
 
