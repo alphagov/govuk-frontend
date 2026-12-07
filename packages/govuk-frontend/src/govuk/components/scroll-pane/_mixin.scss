@@ -7,19 +7,25 @@
     position: relative;
   }
 
-  .govuk-scroll-pane--overflow-left::before,
-  .govuk-scroll-pane--overflow-right::after {
-    content: "";
-    display: block;
+  .govuk-scroll-pane__left,
+  .govuk-scroll-pane__right {
+    display: none;
     position: absolute;
+    z-index: 1;
     top: 0;
     bottom: 0;
     width: 15px;
     height: 100%;
     border: 0 solid;
     border-color: base.govuk-colour("black", "tint-80");
-    pointer-events: none;
     background-color: color.change(base.govuk-colour("black"), $alpha: 10%);
+    cursor: pointer;
+
+    &:focus {
+      border-color: base.govuk-functional-colour(focus-text);
+      outline: none;
+      background-color: base.govuk-functional-colour(focus);
+    }
 
     @media #{base.govuk-from-breakpoint(tablet)} {
       width: 20px;
@@ -30,7 +36,7 @@
     }
   }
 
-  .govuk-scroll-pane--overflow-left::before {
+  .govuk-scroll-pane__left {
     left: 0;
     border-left-width: 5px;
 
@@ -40,7 +46,7 @@
     }
   }
 
-  .govuk-scroll-pane--overflow-right::after {
+  .govuk-scroll-pane__right {
     right: 0;
     border-right-width: 5px;
 
@@ -48,6 +54,14 @@
       border-left-width: 1px;
       border-left-style: dashed;
     }
+  }
+
+  .govuk-scroll-pane--overflow-left .govuk-scroll-pane__left {
+    display: block;
+  }
+
+  .govuk-scroll-pane--overflow-right .govuk-scroll-pane__right {
+    display: block;
   }
 
   // This element surrounds the original content and provides the actual
@@ -65,8 +79,8 @@
 
   @media print {
     // Hide overflow indicators
-    .govuk-scroll-pane--overflow-left::before,
-    .govuk-scroll-pane--overflow-right::after {
+    .govuk-scroll-pane__left,
+    .govuk-scroll-pane__right {
       display: none;
     }
 
