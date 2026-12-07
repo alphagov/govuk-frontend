@@ -46,7 +46,12 @@ module.exports = defineConfig({
     //
     // Relax the rule to allow anything that is valid according to the
     // spec.
-    'valid-id': ['error', { relaxed: true }]
+    'valid-id': ['error', { relaxed: true }],
+
+    // HTML Validate prefers `role="none"` whereas we make heavy use of
+    // `role="presentation"`. Turn this off TEMPORARILY to so that we can keep
+    // HTML Validate up to date and investigate this in our own time.
+    'presentation-role-style': 'off'
   },
   elements: [
     'html5',
