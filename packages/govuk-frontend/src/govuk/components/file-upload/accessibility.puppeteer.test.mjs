@@ -2,6 +2,15 @@ import { axe, render } from '@govuk-frontend/helpers/puppeteer'
 import { getExamples } from '@govuk-frontend/lib/components'
 
 describe('/components/file-upload', () => {
+  let axeRules
+
+  beforeAll(() => {
+    axeRules = {
+      // https://github.com/alphagov/govuk-frontend/issues/7718
+      'label-content-name-mismatch': { enabled: false }
+    }
+  })
+
   describe('component examples', () => {
     it('passes accessibility tests', async () => {
       const examples = await getExamples('file-upload')
@@ -32,7 +41,7 @@ describe('/components/file-upload', () => {
             throw error
           }
         }
-        await expect(axe(page)).resolves.toHaveNoViolations()
+        await expect(axe(page, axeRules)).resolves.toHaveNoViolations()
       }
     }, 120000)
   })

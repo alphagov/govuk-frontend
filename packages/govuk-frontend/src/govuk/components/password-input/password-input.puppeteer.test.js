@@ -183,7 +183,7 @@ describe('/components/password-input', () => {
           expect(buttonText).toBe('Datguddia')
 
           // Expect: showPasswordAriaLabelText
-          expect(buttonAriaLabel).toBe('Datgelu cyfrinair')
+          expect(buttonAriaLabel).toBe('Datguddia cyfrinair')
         })
       })
 

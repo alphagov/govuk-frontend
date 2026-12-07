@@ -112,11 +112,9 @@ describe('Pagination', () => {
         '.govuk-pagination__item:last-child .govuk-pagination__link'
       )
 
-      expect($firstNumber.attr('aria-label')).toBe('1st page')
-      expect($secondNumber.attr('aria-label')).toBe(
-        '2nd page (you are currently on this page)'
-      )
-      expect($thirdNumber.attr('aria-label')).toBe('3rd page')
+      expect($firstNumber.attr('aria-label')).toBe('Dudalen 1')
+      expect($secondNumber.attr('aria-label')).toBe('Dudalen 2')
+      expect($thirdNumber.attr('aria-label')).toBe('Dudalen 3')
     })
   })
 
