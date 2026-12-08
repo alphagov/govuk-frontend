@@ -1,0 +1,165 @@
+params:
+  - name: classes
+    type: string
+    required: false
+    description: Classes to add to the scroll pane.
+  - name: attributes
+    type: object
+    required: false
+    description: HTML attributes (for example data attributes) to add to the scroll pane.
+  - name: html
+    type: string
+    required: true
+    description: HTML to use within the Scroll pane.
+  - name: caller
+    type: nunjucks-block
+    required: false
+    description: Not strictly a parameter but [Nunjucks code convention](https://mozilla.github.io/nunjucks/templating.html#call). Using a `call` block enables you to call a macro with all the text inside the tag. This is helpful if you want to pass a lot of content into a macro. To use it, you will need to wrap the entire scroll pane component in a `call` block.
+
+accessibilityCriteria: |
+  When content is wider than the scroll pane, the scroll pane must:
+  - accept focus
+  - be scrollable with a keyboard when focused
+  - indicate when it has focus
+  - visually indicate which sides have more content to scroll to
+
+examples:
+  - name: default
+    description: Example needs to be opened in a new tab to work properly.
+    options:
+      html: |
+        <div style="width: 2000px; padding: 30px; background-color: #b1b4b6;">
+          <p class="govuk-body">This content is 2000 pixels wide, so it overflows the scroll pane at narrower widths.</p>
+        </div>
+  - name: scrollable table
+    pageTemplateOptions:
+      {
+        bodyClasses: 'app-template__body--component-preview app-template__body--overflow'
+      }
+    options:
+      html: |
+        <table class="govuk-table">
+          <caption class="govuk-table__caption">HMCTS management information, July to October 2025</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Month</th>
+              <th scope="col" class="govuk-table__header">Source</th>
+              <th scope="col" class="govuk-table__header">Civil claims received</th>
+              <th scope="col" class="govuk-table__header">Civil defences</th>
+              <th scope="col" class="govuk-table__header">Small claims referred to mediation</th>
+              <th scope="col" class="govuk-table__header">Small claims mediations</th>
+              <th scope="col" class="govuk-table__header">Small claims settled</th>
+              <th scope="col" class="govuk-table__header">Small claims settled at mediation (%)</th>
+              <th scope="col" class="govuk-table__header">Dummy column 1</th>
+              <th scope="col" class="govuk-table__header">Dummy column 2</th>
+              <th scope="col" class="govuk-table__header">Dummy column 3</th>
+              <th scope="col" class="govuk-table__header">Dummy column 4</th>
+              <th scope="col" class="govuk-table__header">Dummy column 5</th>
+              <th scope="col" class="govuk-table__header">Dummy column 6</th>
+              <th scope="col" class="govuk-table__header">Action button</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">July 2025</th>
+              <td class="govuk-table__cell"><a href="#" class="govuk-link">Pearly Gang</a></td>
+              <td class="govuk-table__cell">180,271</td>
+              <td class="govuk-table__cell">26,217</td>
+              <td class="govuk-table__cell">7,683</td>
+              <td class="govuk-table__cell">5,339</td>
+              <td class="govuk-table__cell">1,585</td>
+              <td class="govuk-table__cell">29.7</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">
+                <a href="#" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+                  Edit
+                </a>
+              </td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">August 2025</th>
+              <td class="govuk-table__cell"><a href="#" class="govuk-link">Genny Richard</a></td>
+              <td class="govuk-table__cell">145,848</td>
+              <td class="govuk-table__cell">24,945</td>
+              <td class="govuk-table__cell">6,580</td>
+              <td class="govuk-table__cell">4,579</td>
+              <td class="govuk-table__cell">1,433</td>
+              <td class="govuk-table__cell">31.3</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">
+                <a href="#" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+                  Edit
+                </a>
+              </td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">September 2025</th>
+              <td class="govuk-table__cell"><a href="#" class="govuk-link">Myrna Bērziņš</a></td>
+              <td class="govuk-table__cell">150,357</td>
+              <td class="govuk-table__cell">23,587</td>
+              <td class="govuk-table__cell">8,936</td>
+              <td class="govuk-table__cell">5,617</td>
+              <td class="govuk-table__cell">1,691</td>
+              <td class="govuk-table__cell">30.1</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">
+                <a href="#" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+                  Edit
+                </a>
+              </td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header">October 2025</th>
+              <td class="govuk-table__cell"><a href="#" class="govuk-link">Zaida Lê</a></td>
+              <td class="govuk-table__cell">162,618</td>
+              <td class="govuk-table__cell">23,366</td>
+              <td class="govuk-table__cell">10,662</td>
+              <td class="govuk-table__cell">6,201</td>
+              <td class="govuk-table__cell">1,731</td>
+              <td class="govuk-table__cell">27.9</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">Dummy data</td>
+              <td class="govuk-table__cell">
+                <a href="#" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+                  Edit
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+  - name: with content that fits
+    options:
+      html: |
+        <p class="govuk-body">This content fits within the scroll pane, so it does not need to scroll.</p>
+
+  # Hidden examples are not shown in the review app, but are used for tests and HTML fixtures
+  - name: classes
+    hidden: true
+    options:
+      classes: app-scroll-pane--custom-modifier
+      html: <p class="govuk-body">Content</p>
+  - name: attributes
+    hidden: true
+    options:
+      attributes:
+        data-attribute: my data value
+      html: <p class="govuk-body">Content</p>
