@@ -1,0 +1,9 @@
+{% from "../../macros/attributes.njk" import govukAttributes -%}
+
+<div class="govuk-scroll-pane {%- if params.classes %} {{ params.classes }}{% endif %}"
+  data-module="govuk-scroll-pane"
+  {{- govukAttributes(params.attributes) }}>
+  <div class="govuk-scroll-pane__content" tabindex="0">
+    {{ caller() if caller else params.html | safe | trim | indent(4) }}
+  </div>
+</div>

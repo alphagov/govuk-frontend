@@ -161,6 +161,10 @@ describe('GOV.UK Prototype Kit config', () => {
           macroName: 'govukRadios'
         },
         {
+          importFrom: 'govuk/components/scroll-pane/macro.njk',
+          macroName: 'govukScrollPane'
+        },
+        {
           importFrom: 'govuk/components/select/macro.njk',
           macroName: 'govukSelect'
         },

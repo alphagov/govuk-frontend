@@ -1,0 +1,8 @@
+@use "../../base";
+
+/// @access private
+@mixin styles {
+  .govuk-scroll-pane {
+    position: relative;
+  }
+}
