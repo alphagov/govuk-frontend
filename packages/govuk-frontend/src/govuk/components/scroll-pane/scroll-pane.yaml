@@ -28,7 +28,6 @@ accessibilityCriteria: |
 
 examples:
   - name: default
-    description: Example needs to be opened in a new tab to work properly.
     pageTemplateOptions:
       {
         bodyClasses: 'app-template__body--component-preview app-template__body--overflow'
