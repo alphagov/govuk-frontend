@@ -29,6 +29,10 @@ accessibilityCriteria: |
 examples:
   - name: default
     description: Example needs to be opened in a new tab to work properly.
+    pageTemplateOptions:
+      {
+        bodyClasses: 'app-template__body--component-preview app-template__body--overflow'
+      }
     options:
       html: |
         <div style="width: 2000px; padding: 30px; background-color: #b1b4b6;">

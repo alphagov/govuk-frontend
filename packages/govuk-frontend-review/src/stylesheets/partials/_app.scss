@@ -15,6 +15,13 @@
   }
 }
 
+.app-template__body--component-preview.app-template__body--overflow {
+  .app-whitespace-highlight {
+    display: block;
+    overflow: auto;
+  }
+}
+
 .app-width-container--wide {
   @include govuk-width-container(1200px);
 }
