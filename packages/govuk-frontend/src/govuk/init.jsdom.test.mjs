@@ -20,6 +20,7 @@ jest.mock(`./components/file-upload/file-upload.mjs`)
 jest.mock(`./components/notification-banner/notification-banner.mjs`)
 jest.mock(`./components/password-input/password-input.mjs`)
 jest.mock(`./components/radios/radios.mjs`)
+jest.mock(`./components/scroll-pane/scroll-pane.mjs`)
 jest.mock(`./components/service-navigation/service-navigation.mjs`)
 jest.mock(`./components/skip-link/skip-link.mjs`)
 jest.mock(`./components/tabs/tabs.mjs`)
@@ -28,6 +29,7 @@ describe('initAll', () => {
   const components = [
     'checkboxes',
     'radios',
+    'scroll-pane',
     'service-navigation',
     'skip-link',
     'tabs'
