@@ -4,6 +4,8 @@
 /// @access private
 @mixin styles {
   .govuk-scroll-pane {
+    @include base.govuk-responsive-margin(6, "bottom");
+
     position: relative;
   }
 
@@ -14,16 +16,12 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 15px;
+    width: 20px;
     height: 100%;
     border: 0 solid;
-    border-color: base.govuk-functional-colour(border);
+    border-color: base.govuk-colour("black", "tint-25");
     pointer-events: none;
-    background-color: color.change(base.govuk-colour("black"), $alpha: 10%);
-
-    @media #{base.govuk-from-breakpoint(tablet)} {
-      width: 20px;
-    }
+    background-color: color.change(base.govuk-colour("black"), $alpha: 20%);
 
     @media (forced-colors: active) {
       border-color: CanvasText;
@@ -35,7 +33,7 @@
     border-left-width: 5px;
 
     @media (forced-colors: active) {
-      border-right-width: 1px;
+      border-right-width: 2px;
       border-right-style: dashed;
     }
   }
@@ -45,7 +43,7 @@
     border-right-width: 5px;
 
     @media (forced-colors: active) {
-      border-left-width: 1px;
+      border-left-width: 2px;
       border-left-style: dashed;
     }
   }
@@ -61,6 +59,11 @@
     &:focus {
       @include base.govuk-focused-box;
     }
+  }
+
+  // Spacing below the pane comes from the pane itself
+  .govuk-scroll-pane__content > :last-child {
+    margin-bottom: 0;
   }
 
   @media print {
