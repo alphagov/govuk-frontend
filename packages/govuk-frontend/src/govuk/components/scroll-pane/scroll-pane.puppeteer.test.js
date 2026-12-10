@@ -164,6 +164,52 @@ describe('/components/scroll-pane', () => {
         })
       })
 
+      describe('when replaceChildren is not supported', () => {
+        it('keeps right-to-left content keyboard scrollable without indicators', async () => {
+          await expect(
+            render(page, 'scroll-pane', examples.default, {
+              beforeInitialisation($root) {
+                $root.setAttribute('dir', 'rtl')
+                delete Element.prototype.replaceChildren
+              }
+            })
+          ).rejects.toMatchObject({
+            cause: {
+              name: 'SupportError',
+              message:
+                'govuk-scroll-pane: RTL scroll panes require a newer browser'
+            }
+          })
+
+          await expect(getScrollPaneState(page)).resolves.toEqual({
+            tabindex: '0',
+            left: false,
+            right: false
+          })
+
+          await page.focus(contentSelector)
+          await page.keyboard.press('ArrowLeft')
+          await page.waitForFunction(
+            (selector) => document.querySelector(selector).scrollLeft < 0,
+            {},
+            contentSelector
+          )
+        })
+
+        it('still indicates overflow for left-to-right content', async () => {
+          await render(page, 'scroll-pane', examples.default, {
+            beforeInitialisation() {
+              delete Element.prototype.replaceChildren
+            }
+          })
+
+          await expect(getScrollPaneState(page)).resolves.toMatchObject({
+            left: false,
+            right: true
+          })
+        })
+      })
+
       it('indicates overflow to the right only, when scrolled to the end', async () => {
         await scrollPaneTo(page, 'end')
 
@@ -287,7 +333,7 @@ describe('/components/scroll-pane', () => {
         })
       })
 
-      it('throws a SupportError if ResizeObserver is not supported', async () => {
+      it('falls back to keyboard scrolling without indicators if ResizeObserver is not supported', async () => {
         await expect(
           render(page, 'scroll-pane', examples.default, {
             beforeInitialisation() {
@@ -300,6 +346,24 @@ describe('/components/scroll-pane', () => {
             message: 'govuk-scroll-pane: Support for ResizeObserver required'
           }
         })
+
+        const isInitialised = await page.$eval('.govuk-scroll-pane', ($root) =>
+          $root.hasAttribute('data-govuk-scroll-pane-init')
+        )
+        expect(isInitialised).toBe(false)
+        await expect(getScrollPaneState(page)).resolves.toEqual({
+          tabindex: '0',
+          left: false,
+          right: false
+        })
+
+        await page.focus(contentSelector)
+        await page.keyboard.press('ArrowRight')
+        await page.waitForFunction(
+          (selector) => document.querySelector(selector).scrollLeft > 0,
+          {},
+          contentSelector
+        )
       })
 
       it('throws when $root is not set', async () => {

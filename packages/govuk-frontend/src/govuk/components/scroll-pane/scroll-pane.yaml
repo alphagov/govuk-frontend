@@ -21,7 +21,10 @@ accessibilityCriteria: |
   - accept focus
   - be scrollable with a keyboard when focused
   - indicate when it has focus
-  - visually indicate which sides have more content to scroll to
+
+  When the JavaScript enhancement runs, the scroll pane must also visually
+  indicate which sides have more content to scroll to. The enhancement requires
+  `ResizeObserver` and, for right-to-left panes, `Element.replaceChildren`.
 
 examples:
   - name: default
