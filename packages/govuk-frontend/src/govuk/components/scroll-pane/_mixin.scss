@@ -70,14 +70,16 @@
       display: none;
     }
 
+    .govuk-scroll-pane__content,
     .govuk-scroll-pane__content[tabindex] {
       // Don't allow overflow when printing, as this cuts off the pane's contents
       overflow-x: visible;
 
-      // Chromium and Safari will still allow elements wider than the paper size
-      // to be cut off, so try and coerce child elements to not extend past the
-      // width of the container
+      // Try and coerce child elements to not extend past the width of the
+      // container. `border-box` includes the child's own padding in the
+      // constrained width
       > * {
+        box-sizing: border-box;
         max-width: 100%;
         height: auto;
       }
