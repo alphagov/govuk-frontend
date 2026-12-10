@@ -53,6 +53,8 @@
   // This attribute is only present when scrolling is required,
   // otherwise, we don't need the styles.
   .govuk-scroll-pane__content[tabindex] {
+    @include base.govuk-responsive-padding(2, "top");
+    @include base.govuk-responsive-padding(2, "bottom");
     overflow-x: auto;
 
     // Show focus ring around scrollable pane when it has focus
