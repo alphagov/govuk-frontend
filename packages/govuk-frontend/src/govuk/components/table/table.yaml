@@ -110,6 +110,23 @@ params:
     type: boolean
     required: false
     description: If set to `true`, the first cell in each row will be a table header (`<th>`).
+  - name: scrollable
+    type: boolean
+    required: false
+    description: If `true`, allows wide tables to be scrolled left and right. This adds a visual indicator to the sides of the table if there are columns not visible to the user. Default is `false`.
+  - name: scrollable
+    type: object
+    required: false
+    description: Options for modifying the element that enables horizontal scrolling. Providing any of these options will enable scrolling on the table.
+    params:
+      - name: classes
+        type: string
+        required: false
+        description: Classes to add to the scrolling element.
+      - name: attributes
+        type: object
+        required: false
+        description: HTML attributes (for example data attributes) to add to the scrolling element.
   - name: classes
     type: string
     required: false
@@ -250,6 +267,178 @@ examples:
           format: numeric
         - text: £275
           format: numeric
+  - name: scrollable
+    description: Open this example in a new tab to view it correctly.
+    options:
+      firstCellIsHeader: true
+      scrollable: true
+      rows:
+        - - text: January
+          - text: £85
+            format: numeric
+          - text: £95
+            format: numeric
+          - text: £140
+            format: numeric
+          - text: £140
+            format: numeric
+          - text: £31
+            format: numeric
+          - text: £142
+            format: numeric
+          - text: £31
+            format: numeric
+          - text: £108
+            format: numeric
+          - text: £127
+            format: numeric
+          - text: £59
+            format: numeric
+          - text: £55
+            format: numeric
+          - text: £137
+            format: numeric
+          - text: £54
+            format: numeric
+          - text: £107
+            format: numeric
+          - text: £24
+            format: numeric
+          - text: £67
+            format: numeric
+        - - text: February
+          - text: £75
+            format: numeric
+          - text: £55
+            format: numeric
+          - text: £149
+            format: numeric
+          - text: £139
+            format: numeric
+          - text: £195
+            format: numeric
+          - text: £68
+            format: numeric
+          - text: £79
+            format: numeric
+          - text: £104
+            format: numeric
+          - text: £79
+            format: numeric
+          - text: £28
+            format: numeric
+          - text: £27
+            format: numeric
+          - text: £144
+            format: numeric
+          - text: £54
+            format: numeric
+          - text: £47
+            format: numeric
+          - text: £182
+            format: numeric
+          - text: £128
+            format: numeric
+        - - text: March
+          - text: £165
+            format: numeric
+          - text: £125
+            format: numeric
+          - text: £182
+            format: numeric
+          - text: £178
+            format: numeric
+          - text: £105
+            format: numeric
+          - text: £178
+            format: numeric
+          - text: £57
+            format: numeric
+          - text: £123
+            format: numeric
+          - text: £30
+            format: numeric
+          - text: £24
+            format: numeric
+          - text: £193
+            format: numeric
+          - text: £113
+            format: numeric
+          - text: £70
+            format: numeric
+          - text: £69
+            format: numeric
+          - text: £99
+            format: numeric
+          - text: £137
+            format: numeric
+        - - text: April
+          - text: £195
+            format: numeric
+          - text: £30
+            format: numeric
+          - text: £119
+            format: numeric
+          - text: £115
+            format: numeric
+          - text: £100
+            format: numeric
+          - text: £114
+            format: numeric
+          - text: £48
+            format: numeric
+          - text: £176
+            format: numeric
+          - text: £152
+            format: numeric
+          - text: £194
+            format: numeric
+          - text: £99
+            format: numeric
+          - text: £176
+            format: numeric
+          - text: £86
+            format: numeric
+          - text: £160
+            format: numeric
+          - text: £109
+            format: numeric
+          - text: £64
+            format: numeric
+        - - text: May
+          - text: £110
+            format: numeric
+          - text: £160
+            format: numeric
+          - text: £37
+            format: numeric
+          - text: £45
+            format: numeric
+          - text: £97
+            format: numeric
+          - text: £194
+            format: numeric
+          - text: £5
+            format: numeric
+          - text: £98
+            format: numeric
+          - text: £159
+            format: numeric
+          - text: £52
+            format: numeric
+          - text: £193
+            format: numeric
+          - text: £61
+            format: numeric
+          - text: £29
+            format: numeric
+          - text: £56
+            format: numeric
+          - text: £116
+            format: numeric
+          - text: £128
+            format: numeric
+
   # Hidden examples are not shown in the review app, but are used for tests and HTML fixtures
   - name: classes
     hidden: true
@@ -437,6 +626,51 @@ examples:
     hidden: true
     options:
       classes: govuk-table--small-text-until-tablet
+      rows:
+        - - text: January
+          - text: £85
+            format: numeric
+          - text: £95
+            format: numeric
+        - - text: February
+          - text: £75
+            format: numeric
+          - text: £55
+            format: numeric
+        - - text: March
+          - text: £165
+            format: numeric
+          - text: £125
+            format: numeric
+  - name: scrollable with options
+    hidden: true
+    options:
+      firstCellIsHeader: true
+      scrollable:
+        classes: app-custom-scroll-pane-class
+        attributes:
+          data-foo: bar
+      rows:
+        - - text: January
+          - text: £85
+            format: numeric
+          - text: £95
+            format: numeric
+        - - text: February
+          - text: £75
+            format: numeric
+          - text: £55
+            format: numeric
+        - - text: March
+          - text: £165
+            format: numeric
+          - text: £125
+            format: numeric
+  - name: scrollable with empty options
+    hidden: true
+    options:
+      firstCellIsHeader: true
+      scrollable: false
       rows:
         - - text: January
           - text: £85
