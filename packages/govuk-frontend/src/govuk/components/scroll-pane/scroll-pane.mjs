@@ -11,6 +11,9 @@ export class ScrollPane extends Component {
   /** @private */
   $content
 
+  /** @private */
+  isRtl
+
   /**
    * @param {Element | null} $root - HTML element to use for scroll pane
    */
@@ -27,11 +30,15 @@ export class ScrollPane extends Component {
     }
 
     this.$content = $content
+    this.isRtl = window.getComputedStyle($content).direction === 'rtl'
 
-    // If ResizeObserver isn't supported, throw so the no-JS experience is used
-    if (!('ResizeObserver' in window)) {
+    // Chrome 86 added replaceChildren and fixed RTL scrollLeft behaviour.
+    if (this.isRtl && !('replaceChildren' in Element.prototype)) {
       throw new SupportError(
-        formatErrorMessage(ScrollPane, 'Support for ResizeObserver required')
+        formatErrorMessage(
+          ScrollPane,
+          'RTL scroll panes require a newer browser'
+        )
       )
     }
 
@@ -58,7 +65,7 @@ export class ScrollPane extends Component {
    * @private
    */
   handleResize() {
-    if (this.isScrollable()) {
+    if (this.isScrollable) {
       // Focusable is the default (no-JS) experience, so this re-adds it if
       // it was previously removed, such as if the browser window was resized
       this.$content.setAttribute('tabindex', '0')
@@ -75,7 +82,7 @@ export class ScrollPane extends Component {
    * @private
    * @returns {boolean} Whether the content overflows the scroll pane
    */
-  isScrollable() {
+  get isScrollable() {
     return this.$content.scrollWidth > this.$content.clientWidth
   }
 
@@ -93,13 +100,8 @@ export class ScrollPane extends Component {
     // (scrollWidth and clientWidth) don't return subpixel values.
     let scrollLeft = Math.round(this.$content.scrollLeft)
 
-    // Right-to-left content starts scrolled to the right. Modern browsers give
-    // a `scrollLeft` of 0 at that point, decreasing to `-scrollLeftMax` as it
-    // scrolls left, so offset it to measure from the left instead.
-    //
-    // This assumes the standard behaviour. Chromium before version 86 already
-    // measures from the left (from 0 to `scrollLeftMax`), which isn't handled.
-    if (window.getComputedStyle(this.$content).direction === 'rtl') {
+    // Measure RTL scrollLeft from the left edge instead of the right.
+    if (this.isRtl) {
       scrollLeft += scrollLeftMax
     }
 
@@ -112,6 +114,21 @@ export class ScrollPane extends Component {
       'govuk-scroll-pane--overflow-right',
       scrollLeft < scrollLeftMax
     )
+  }
+
+  /**
+   * Check whether the browser can enhance the scroll pane.
+   *
+   * @throws {SupportError} When the browser does not support the enhancement
+   */
+  static checkSupport() {
+    super.checkSupport()
+
+    if (!('ResizeObserver' in window)) {
+      throw new SupportError(
+        formatErrorMessage(this, 'Support for ResizeObserver required')
+      )
+    }
   }
 
   /**
