@@ -404,4 +404,57 @@ describe('Table', () => {
       })
     })
   })
+
+  describe('scrollPane', () => {
+    it('wraps the table if `scrollable: true`', () => {
+      document.body.innerHTML = render('table', examples.scrollable)
+
+      const $scrollPane = document.querySelector('.govuk-scroll-pane')
+      const $component = $scrollPane.querySelector('.govuk-table')
+
+      expect($scrollPane).not.toBeNull()
+      expect($component).not.toBeNull()
+    })
+
+    it('wraps the table if `scrollable` has `classes` defined', () => {
+      document.body.innerHTML = render(
+        'table',
+        examples['scrollable with options']
+      )
+
+      const $scrollPane = document.querySelector('.govuk-scroll-pane')
+      const $nestedComponent = $scrollPane.querySelector('.govuk-table')
+
+      expect($scrollPane).not.toBeNull()
+      expect($nestedComponent).not.toBeNull()
+      expect($scrollPane).toHaveClass('app-custom-scroll-pane-class')
+    })
+
+    it('wraps the table if `scrollable` has `attributes` defined', () => {
+      document.body.innerHTML = render(
+        'table',
+        examples['scrollable with options']
+      )
+
+      const $scrollPane = document.querySelector('.govuk-scroll-pane')
+      const $nestedComponent = $scrollPane.querySelector('.govuk-table')
+
+      expect($scrollPane).not.toBeNull()
+      expect($nestedComponent).not.toBeNull()
+      expect($scrollPane).toHaveAttribute('data-foo', 'bar')
+    })
+
+    it('does not wrap the table if `scrollable` is an empty object', () => {
+      document.body.innerHTML = render(
+        'table',
+        examples['scrollable with empty options']
+      )
+
+      const $scrollPane = document.querySelector('.govuk-scroll-pane')
+      const $component = document.querySelector('.govuk-table')
+
+      expect($scrollPane).toBeNull()
+      expect($component).not.toBeNull()
+    })
+  })
 })

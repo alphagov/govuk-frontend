@@ -270,6 +270,59 @@ describe('/components/scroll-pane', () => {
       })
     })
 
+    describe('when printing', () => {
+      beforeEach(async () => {
+        await page.emulateMediaType('print')
+        await page.setViewport({ width: 794, height: 1123 })
+      })
+
+      afterEach(async () => {
+        await page.emulateMediaType('screen')
+        await page.setViewport({ width: 320, height: 720 })
+      })
+
+      it('fits coercible content, such as text, within the page', async () => {
+        await render(page, 'scroll-pane', examples.default)
+        await waitForNextFrame(page)
+
+        const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          clientWidth: document.documentElement.clientWidth
+        }))
+
+        expect(scrollWidth).toBeLessThanOrEqual(clientWidth)
+      })
+
+      it('leaves tables to overflow the page, so browsers can shrink the page to fit', async () => {
+        await render(page, 'scroll-pane', examples['scrollable table'])
+        await waitForNextFrame(page)
+
+        const { overflowX, tableWidth, contentWidth } = await page.$eval(
+          contentSelector,
+          ($content) => ({
+            overflowX: window.getComputedStyle($content).overflowX,
+            tableWidth: Math.round(
+              $content.querySelector('table').getBoundingClientRect().width
+            ),
+            contentWidth: $content.clientWidth
+          })
+        )
+
+        // The table keeps its natural, unclipped width
+        expect(overflowX).toBe('visible')
+        expect(tableWidth).toBeGreaterThan(contentWidth)
+
+        // ...and overflows the page, so that browsers shrink the page to
+        // fit when printing rather than cutting the table off
+        const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          clientWidth: document.documentElement.clientWidth
+        }))
+
+        expect(scrollWidth).toBeGreaterThan(clientWidth)
+      })
+    })
+
     describe('errors at instantiation', () => {
       it('can throw a SupportError if appropriate', async () => {
         await expect(
