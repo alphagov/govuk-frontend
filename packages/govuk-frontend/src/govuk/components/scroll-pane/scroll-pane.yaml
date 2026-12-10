@@ -18,81 +18,82 @@ examples:
     description: Open example in new tab and resize the viewport to see scrolling features be dynamically added and removed as needed.
     options:
       html: |
-        <table class="govuk-table app-table--overflow-demo">
-          <caption class="govuk-table__caption">HMCTS management information, July to October 2025</caption>
-          <thead class="govuk-table__head">
-            <tr class="govuk-table__row">
-              <th scope="col" class="govuk-table__header">Month</th>
-              <th scope="col" class="govuk-table__header">Source</th>
-              <th scope="col" class="govuk-table__header">Civil claims received</th>
-              <th scope="col" class="govuk-table__header">Civil defences</th>
-              <th scope="col" class="govuk-table__header">Small claims referred to mediation</th>
-              <th scope="col" class="govuk-table__header">Small claims mediations</th>
-              <th scope="col" class="govuk-table__header">Small claims settled</th>
-              <th scope="col" class="govuk-table__header">Small claims settled at mediation (%)</th>
-              <th scope="col" class="govuk-table__header">Action button</th>
-            </tr>
-          </thead>
-          <tbody class="govuk-table__body">
-            <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__cell">July 2025</th>
-              <td class="govuk-table__cell"><a href="#" class="govuk-link">Pearly Gang</a></td>
-              <td class="govuk-table__cell">180,271</td>
-              <td class="govuk-table__cell">26,217</td>
-              <td class="govuk-table__cell">7,683</td>
-              <td class="govuk-table__cell">5,339</td>
-              <td class="govuk-table__cell">1,585</td>
-              <td class="govuk-table__cell">29.7</td>
-              <td class="govuk-table__cell">
-                <a href="#" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
-                  Edit
-                </a>
-              </td>
-            </tr>
-            <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__cell">August 2025</th>
-              <td class="govuk-table__cell"><a href="#" class="govuk-link">Genny Richard</a></td>
-              <td class="govuk-table__cell">145,848</td>
-              <td class="govuk-table__cell">24,945</td>
-              <td class="govuk-table__cell">6,580</td>
-              <td class="govuk-table__cell">4,579</td>
-              <td class="govuk-table__cell">1,433</td>
-              <td class="govuk-table__cell">31.3</td>
-              <td class="govuk-table__cell">
-                <a href="#" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
-                  Edit
-                </a>
-              </td>
-            </tr>
-            <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__cell">September 2025</th>
-              <td class="govuk-table__cell"><a href="#" class="govuk-link">Myrna Bērziņš</a></td>
-              <td class="govuk-table__cell">150,357</td>
-              <td class="govuk-table__cell">23,587</td>
-              <td class="govuk-table__cell">8,936</td>
-              <td class="govuk-table__cell">5,617</td>
-              <td class="govuk-table__cell">1,691</td>
-              <td class="govuk-table__cell">30.1</td>
-              <td class="govuk-table__cell">
-                <a href="#" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
-                  Edit
-                </a>
-              </td>
-            </tr>
-            <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__cell">October 2025</th>
-              <td class="govuk-table__cell"><a href="#" class="govuk-link">Zaida Lê</a></td>
-              <td class="govuk-table__cell">162,618</td>
-              <td class="govuk-table__cell">23,366</td>
-              <td class="govuk-table__cell">10,662</td>
-              <td class="govuk-table__cell">6,201</td>
-              <td class="govuk-table__cell">1,731</td>
-              <td class="govuk-table__cell">27.9</td>
-              <td class="govuk-table__cell">
-                <a href="#" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
-                  Edit
-                </a>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <span class="govuk-caption-m">govuk-caption-m</span>
+         <table class="govuk-table app-table--overflow-demo">
+           <caption class="govuk-table__caption">HMCTS management information, July to October 2025</caption>
+           <thead class="govuk-table__head">
+             <tr class="govuk-table__row">
+               <th scope="col" class="govuk-table__header">Month</th>
+               <th scope="col" class="govuk-table__header">Source</th>
+               <th scope="col" class="govuk-table__header">Civil claims received</th>
+               <th scope="col" class="govuk-table__header">Civil defences</th>
+               <th scope="col" class="govuk-table__header">Small claims referred to mediation</th>
+               <th scope="col" class="govuk-table__header">Small claims mediations</th>
+               <th scope="col" class="govuk-table__header">Small claims settled</th>
+               <th scope="col" class="govuk-table__header">Small claims settled at mediation (%)</th>
+               <th scope="col" class="govuk-table__header">Action button</th>
+             </tr>
+           </thead>
+           <tbody class="govuk-table__body">
+             <tr class="govuk-table__row">
+               <th scope="row" class="govuk-table__cell">July 2025</th>
+               <td class="govuk-table__cell"><a href="#" class="govuk-link">Pearly Gang</a></td>
+               <td class="govuk-table__cell">180,271</td>
+               <td class="govuk-table__cell">26,217</td>
+               <td class="govuk-table__cell">7,683</td>
+               <td class="govuk-table__cell">5,339</td>
+               <td class="govuk-table__cell">1,585</td>
+               <td class="govuk-table__cell">29.7</td>
+               <td class="govuk-table__cell">
+                 <a href="#" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+                   Edit
+                 </a>
+               </td>
+             </tr>
+             <tr class="govuk-table__row">
+               <th scope="row" class="govuk-table__cell">August 2025</th>
+               <td class="govuk-table__cell"><a href="#" class="govuk-link">Genny Richard</a></td>
+               <td class="govuk-table__cell">145,848</td>
+               <td class="govuk-table__cell">24,945</td>
+               <td class="govuk-table__cell">6,580</td>
+               <td class="govuk-table__cell">4,579</td>
+               <td class="govuk-table__cell">1,433</td>
+               <td class="govuk-table__cell">31.3</td>
+               <td class="govuk-table__cell">
+                 <a href="#" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+                   Edit
+                 </a>
+               </td>
+             </tr>
+             <tr class="govuk-table__row">
+               <th scope="row" class="govuk-table__cell">September 2025</th>
+               <td class="govuk-table__cell"><a href="#" class="govuk-link">Myrna Bērziņš</a></td>
+               <td class="govuk-table__cell">150,357</td>
+               <td class="govuk-table__cell">23,587</td>
+               <td class="govuk-table__cell">8,936</td>
+               <td class="govuk-table__cell">5,617</td>
+               <td class="govuk-table__cell">1,691</td>
+               <td class="govuk-table__cell">30.1</td>
+               <td class="govuk-table__cell">
+                 <a href="#" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+                   Edit
+                 </a>
+               </td>
+             </tr>
+             <tr class="govuk-table__row">
+               <th scope="row" class="govuk-table__cell">October 2025</th>
+               <td class="govuk-table__cell"><a href="#" class="govuk-link">Zaida Lê</a></td>
+               <td class="govuk-table__cell">162,618</td>
+               <td class="govuk-table__cell">23,366</td>
+               <td class="govuk-table__cell">10,662</td>
+               <td class="govuk-table__cell">6,201</td>
+               <td class="govuk-table__cell">1,731</td>
+               <td class="govuk-table__cell">27.9</td>
+               <td class="govuk-table__cell">
+                 <a href="#" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+                   Edit
+                 </a>
+               </td>
+             </tr>
+           </tbody>
+         </table>

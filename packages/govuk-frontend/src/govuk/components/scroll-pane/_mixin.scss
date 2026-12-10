@@ -14,12 +14,12 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 15px;
+    width: 20px;
     height: 100%;
     border: 0 solid;
-    border-color: base.govuk-colour("black", "tint-80");
+    border-color: base.govuk-colour("black", "tint-25");
     pointer-events: none;
-    background-color: color.change(base.govuk-colour("black"), $alpha: 10%);
+    background-color: color.change(base.govuk-colour("black"), $alpha: 20%);
 
     @media #{base.govuk-from-breakpoint(tablet)} {
       width: 20px;
