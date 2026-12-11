@@ -22,11 +22,6 @@
   // inspect it.
   .app-whitespace-highlight {
     @include govuk-clearfix;
-
-    content: " ";
-    display: table;
-    width: 100%;
-    clear: both;
     box-shadow: 0 0 0 5px govuk-colour("blue", $variant: "tint-80");
   }
 }
