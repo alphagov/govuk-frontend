@@ -55,6 +55,27 @@ describe('packages/govuk-frontend/dist/', () => {
     )
   })
 
+  it('should include rendered fixtures for the page template', async () => {
+    const { fixtures } = JSON.parse(
+      await readFile(
+        join(paths.package, 'dist/govuk/template-fixtures.json'),
+        'utf8'
+      )
+    )
+    const [defaultPage, customPage] = fixtures
+
+    expect(defaultPage.options).toEqual({})
+    expect(defaultPage.html).toMatch(/^<!DOCTYPE html>\s+<html lang="en"/)
+    expect(customPage.options).toEqual({
+      htmlLang: 'cy',
+      assetPath: '/custom-assets'
+    })
+    expect(customPage.html).toMatch(/^<!DOCTYPE html>\s+<html lang="cy"/)
+    expect(customPage.html).toContain(
+      'href="/custom-assets/images/favicon.ico"'
+    )
+  })
+
   it('should contain the expected files', async () => {
     const filterPatterns = [
       '!**/.DS_Store',
@@ -71,6 +92,13 @@ describe('packages/govuk-frontend/dist/', () => {
 
       // Removes GOV.UK Prototype kit config (moved to package top level)
       .flatMap(mapPathTo(['**/govuk-prototype-kit.config.mjs'], () => []))
+
+      .flatMap(
+        mapPathTo(['govuk/template.njk'], ({ dir, base }) => [
+          join(dir, base),
+          join(dir, 'template-fixtures.json')
+        ])
+      )
 
       // All source `**/*.mjs` files compiled to ES modules
       .flatMap(
