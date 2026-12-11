@@ -15,6 +15,21 @@
   }
 }
 
+.app-template__body--component-preview.app-template__body--overflow {
+  .app-whitespace-highlight {
+    display: block;
+    overflow: auto;
+
+    // Don't clip overflowing content when printing, Also hide the
+    // whitespace-highlighting shadow, which would otherwise print
+    // around only the visible part of the pane
+    @media print {
+      overflow: visible;
+      box-shadow: none;
+    }
+  }
+}
+
 .app-width-container--wide {
   @include govuk-width-container(1200px);
 }
