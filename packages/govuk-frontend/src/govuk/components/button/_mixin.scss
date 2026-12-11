@@ -3,9 +3,28 @@
 ////
 
 @use "../../base";
+@use "../../settings/warnings--internal";
 
 /// @access private
 @mixin styles($background-colour, $text-colour, $inverse-background-colour, $inverse-text-colour) {
+  $deprecations: (
+    ("$govuk-button-background-colour", $background-colour, "button"),
+    ("$govuk-button-text-colour", $text-colour, "button-text"),
+    ("$govuk-inverse-button-background-colour", $inverse-background-colour, "inverse-button"),
+    ("$govuk-inverse-button-text-colour", $inverse-text-colour, "inverse-button-text")
+  );
+
+  @each $public-variable, $internal-variable, $default-value in $deprecations {
+    // If the variable is not the same as the default it means
+    // someone has changed it so we can ask them to update.
+    @if $internal-variable != base.govuk-functional-colour($default-value) {
+      @warn warnings--internal.warning-text("button-sass-variables",
+        "Button colours should now be configured using the Functional colour map. " +
+        "e.g. update `#{$public-variable}: blue;` to `$govuk-functional-colours: ( #{$default-value}: blue );`."
+      );
+    }
+  }
+
   $govuk-button-colour: $background-colour;
   $text-colour: $text-colour;
   $govuk-button-hover-colour: base.govuk-functional-colour(button-hover);
