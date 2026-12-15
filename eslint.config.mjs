@@ -528,7 +528,6 @@ export default defineConfig([
       'unicorn/name-replacements': 'off',
       'unicorn/no-computed-property-existence-check': 'off',
       'unicorn/no-lonely-if': 'off',
-      'unicorn/no-negated-array-predicate': 'off',
       'unicorn/no-negated-condition': 'off',
       'unicorn/no-typeof-undefined': 'off',
       'unicorn/no-unnecessary-parameters': 'off',
