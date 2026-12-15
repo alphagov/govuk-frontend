@@ -527,7 +527,6 @@ export default defineConfig([
       'unicorn/import-style': 'off',
       'unicorn/name-replacements': 'off',
       'unicorn/no-computed-property-existence-check': 'off',
-      'unicorn/no-incorrect-query-selector': 'off',
       'unicorn/no-incorrect-template-string-interpolation': 'off',
       'unicorn/no-lonely-if': 'off',
       'unicorn/no-negated-array-predicate': 'off',
