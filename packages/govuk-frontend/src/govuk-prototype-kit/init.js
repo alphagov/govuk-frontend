@@ -1,6 +1,7 @@
 import * as GOVUKFrontend from '../govuk/govuk-frontend.min.js'
 
 // Maintain window global for compatibility
+// eslint-disable-next-line unicorn/no-global-object-property-assignment
 window.GOVUKFrontend = GOVUKFrontend
 
 if (
