@@ -33,6 +33,13 @@
       margin-left: base.govuk-spacing(-5);
       padding-right: base.govuk-spacing(1);
       color: base.govuk-functional-colour(text);
+
+      // Give the dash empty alternative text so that screen readers do not
+      // announce it before each list item. Browsers that do not support
+      // alternative text for generated content keep the declaration above.
+      @supports (content: "x" / "y") {
+        content: "\2014 " / "";
+      }
     }
   }
 
