@@ -39,12 +39,12 @@ export class Button extends ConfigurableComponent {
    * @param {KeyboardEvent} event - Keydown event
    */
   handleKeyDown(event) {
-    const $target = event.target
-
     // Handle space bar only
     if (event.key !== ' ') {
       return
     }
+
+    const $target = event.target
 
     // Handle elements with [role="button"] only
     if (

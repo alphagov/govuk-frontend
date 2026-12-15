@@ -527,7 +527,6 @@ export default defineConfig([
       'unicorn/import-style': 'off',
       'unicorn/name-replacements': 'off',
       'unicorn/no-computed-property-existence-check': 'off',
-      'unicorn/no-declarations-before-early-exit': 'off',
       'unicorn/no-for-each': 'off',
       'unicorn/no-for-loop': 'off',
       'unicorn/no-global-object-property-assignment': 'off',

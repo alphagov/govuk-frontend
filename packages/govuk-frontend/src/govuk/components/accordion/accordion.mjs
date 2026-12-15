@@ -182,9 +182,7 @@ export class Accordion extends ConfigurableComponent {
    * @param {number} index - Section index
    */
   constructHeaderMarkup($header, index) {
-    const $span = $header.querySelector(`.${this.sectionButtonClass}`)
     const $heading = $header.querySelector(`.${this.sectionHeadingClass}`)
-    const $summary = $header.querySelector(`.${this.sectionSummaryClass}`)
 
     if (!$heading) {
       throw new ElementError({
@@ -192,6 +190,8 @@ export class Accordion extends ConfigurableComponent {
         identifier: `Section heading (\`.${this.sectionHeadingClass}\`)`
       })
     }
+
+    const $span = $header.querySelector(`.${this.sectionButtonClass}`)
 
     if (!$span) {
       throw new ElementError({
@@ -269,6 +269,7 @@ export class Accordion extends ConfigurableComponent {
     $button.appendChild($headingText)
     $button.appendChild(this.getButtonPunctuationEl())
 
+    const $summary = $header.querySelector(`.${this.sectionSummaryClass}`)
     // If summary content exists add to DOM in correct order
     if ($summary) {
       // Create a new `span` element and copy the summary line content from the
