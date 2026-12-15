@@ -540,7 +540,7 @@ function countFileItems(list) {
   let result = 0
 
   // `DataTransferItemList` is not iterable
-  // eslint-disable-next-line @typescript-eslint/prefer-for-of
+  // eslint-disable-next-line @typescript-eslint/prefer-for-of,unicorn/no-for-loop
   for (let i = 0; i < list.length; i++) {
     if (list[i].kind === 'file') {
       result++
