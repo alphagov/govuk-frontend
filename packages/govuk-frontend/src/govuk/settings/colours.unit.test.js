@@ -198,6 +198,11 @@ describe('legacy variables', () => {
 
 describe('Organisation colours', () => {
   it('should define contrast-safe colours that meet contrast requirements', async () => {
+    /* eslint-disable unicorn/no-incorrect-template-string-interpolation --
+     * False positive: we use template strings for readability
+     * but its content is Sass code, with Sass interpolations
+     * rather than JS
+     */
     const sass = `
       @use "sass:map";
       @use "settings/colours-palette--internal" as *;
@@ -222,6 +227,7 @@ describe('Organisation colours', () => {
         }
       }
     `
+    /* eslint-enable unicorn/no-incorrect-template-string-interpolation */
 
     // Sass-color-helpers relies on global builtins which would trigger a
     // deprecation that breaks the compilation. As the settings are thoroughly
