@@ -11,9 +11,9 @@
 export function createElement(tagName, attributes = {}, children = []) {
   const $element = document.createElement(tagName)
 
-  Object.entries(attributes).forEach(([name, value]) => {
+  for (const [name, value] of Object.entries(attributes)) {
     $element.setAttribute(name, value)
-  })
+  }
 
   for (const child of children) {
     $element.append(child)

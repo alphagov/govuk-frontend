@@ -4,26 +4,24 @@ describe('getFullPageExamples', () => {
   it('contains name of each example', async () => {
     const examples = await getFullPageExamples()
 
-    examples.forEach((example) =>
+    for (const example of examples)
       expect(example).toEqual(
         expect.objectContaining({
           name: expect.any(String),
           path: expect.any(String)
         })
       )
-    )
   })
 
   it('contains title front matter, for all examples', async () => {
     const examples = await getFullPageExamples()
 
-    examples.forEach((example) =>
+    for (const example of examples)
       expect(example).toEqual(
         expect.objectContaining({
           title: expect.any(String)
         })
       )
-    )
   })
 
   it('contains scenario front matter, for some examples', async () => {

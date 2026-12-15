@@ -240,7 +240,7 @@ describe('Character count', () => {
     })
 
     it('renders with translation data attributes', () => {
-      Object.entries({
+      for (const [attributeName, expectedValue] of Object.entries({
         'data-i18n.characters-under-limit.one': 'One character to go',
         'data-i18n.characters-under-limit.other': '%{count} characters to go',
         'data-i18n.characters-at-limit': 'Zero characters left',
@@ -251,9 +251,9 @@ describe('Character count', () => {
         'data-i18n.words-at-limit': 'Zero words left',
         'data-i18n.words-over-limit.one': 'One word too many',
         'data-i18n.words-over-limit.other': '%{count} words too many'
-      }).forEach(([attributeName, expectedValue]) => {
+      })) {
         expect($root).toHaveAttribute(attributeName, expectedValue)
-      })
+      }
     })
   })
 

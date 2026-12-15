@@ -229,9 +229,8 @@ export class Accordion extends ConfigurableComponent {
     $headingText.appendChild($headingTextFocus)
     // Span could contain HTML elements
     // (see https://www.w3.org/TR/2011/WD-html5-20110525/content-models.html#phrasing-content)
-    Array.from($span.childNodes).forEach(($child) =>
+    for (const $child of Array.from($span.childNodes))
       $headingTextFocus.appendChild($child)
-    )
 
     // Create container for show / hide icons and text.
     const $showHideToggle = createElement('span', {
@@ -290,9 +289,8 @@ export class Accordion extends ConfigurableComponent {
       }
 
       // Copy original contents of summary to the new summary span
-      Array.from($summary.childNodes).forEach(($child) =>
+      for (const $child of Array.from($summary.childNodes))
         $summarySpanFocus.appendChild($child)
-      )
 
       // Replace the original summary `div` with the new summary `span`
       $summary.remove()

@@ -71,9 +71,9 @@ function initAll(scopeOrConfig = {}) {
     [Tabs]
   ])
 
-  components.forEach(([Component, componentConfig]) => {
+  for (const [Component, componentConfig] of components) {
     createAll(Component, componentConfig, options)
-  })
+  }
 }
 
 /**

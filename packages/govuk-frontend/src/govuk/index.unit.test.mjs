@@ -172,22 +172,22 @@ describe('GOV.UK Frontend', () => {
 
   describe('Sass documentation', () => {
     it('associates public Sass members with a group', async () => {
-      return sassdoc
-        .parse([`${slash(paths.package)}/src/govuk/**/*.scss`])
-        .then((docs) =>
-          docs
-            .filter((doc) => doc.access !== 'private')
-            .forEach((doc) => {
-              return expect(doc).toMatchObject({
-                // Include doc.context.name in the expected result when this fails,
-                // giving you the context to be able to fix it
-                context: {
-                  name: doc.context.name
-                },
-                group: [expect.not.stringMatching('undefined')]
-              })
-            })
-        )
+      const docs = await sassdoc.parse([
+        `${slash(paths.package)}/src/govuk/**/*.scss`
+      ])
+
+      const publicDocs = docs.filter((doc) => doc.access !== 'private')
+
+      for (const doc of publicDocs) {
+        expect(doc).toMatchObject({
+          // Include doc.context.name in the expected result when this fails,
+          // giving you the context to be able to fix it
+          context: {
+            name: doc.context.name
+          },
+          group: [expect.not.stringMatching('undefined')]
+        })
+      }
     })
   })
 })

@@ -162,15 +162,15 @@ describe('Table', () => {
     })
 
     it('renders each cell with `scope="col"`', () => {
-      $headers.values().forEach(($th) => {
+      for (const $th of $headers.values()) {
         expect($th).toHaveAttribute('scope', 'col')
-      })
+      }
     })
 
     it('renders each cell with the `govuk-table__header` class', () => {
-      $headers.values().forEach(($th) => {
+      for (const $th of $headers.values()) {
         expect($th).toHaveClass('govuk-table__header')
-      })
+      }
     })
 
     it('can have a format specified', () => {
@@ -344,15 +344,15 @@ describe('Table', () => {
         })
 
         it('renders the first cell of each row with `scope="row"`', () => {
-          $thBody.values().forEach(($th) => {
+          for (const $th of $thBody.values()) {
             expect($th).toHaveAttribute('scope', 'row')
-          })
+          }
         })
 
         it('renders the first cell of each row with the `govuk-table__header` class', () => {
-          $thBody.values().forEach(($th) => {
+          for (const $th of $thBody.values()) {
             expect($th).toHaveClass('govuk-table__header')
-          })
+          }
         })
 
         it('can have `rowspan`', () => {
