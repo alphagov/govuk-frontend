@@ -1,0 +1,93 @@
+@use "../../base";
+@use "sass:color";
+
+/// @access private
+@mixin styles {
+  .govuk-scroll-pane {
+    @include base.govuk-responsive-margin(6, "bottom");
+
+    position: relative;
+  }
+
+  .govuk-scroll-pane--overflow-left::before,
+  .govuk-scroll-pane--overflow-right::after {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    height: 100%;
+    border: 0 solid;
+    border-color: base.govuk-colour("black", "tint-25");
+    pointer-events: none;
+    background-color: color.change(base.govuk-colour("black"), $alpha: 20%);
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+    }
+  }
+
+  .govuk-scroll-pane--overflow-left::before {
+    left: 0;
+    border-left-width: 5px;
+
+    @media (forced-colors: active) {
+      border-right-width: 2px;
+      border-right-style: dashed;
+    }
+  }
+
+  .govuk-scroll-pane--overflow-right::after {
+    right: 0;
+    border-right-width: 5px;
+
+    @media (forced-colors: active) {
+      border-left-width: 2px;
+      border-left-style: dashed;
+    }
+  }
+
+  // This element surrounds the original content and provides the actual
+  // scrolling capabilities. Only applies styles when `tabindex` is present.
+  // This attribute is only present when scrolling is required,
+  // otherwise, we don't need the styles.
+  .govuk-scroll-pane__content[tabindex] {
+    @include base.govuk-responsive-padding(2, "top");
+    @include base.govuk-responsive-padding(2, "bottom");
+    overflow-x: auto;
+
+    // Show focus ring around scrollable pane when it has focus
+    &:focus {
+      @include base.govuk-focused-box;
+    }
+  }
+
+  // Spacing below the pane comes from the pane itself
+  .govuk-scroll-pane__content > :last-child {
+    margin-bottom: 0;
+  }
+
+  @media print {
+    // Hide overflow indicators
+    .govuk-scroll-pane--overflow-left::before,
+    .govuk-scroll-pane--overflow-right::after {
+      display: none;
+    }
+
+    .govuk-scroll-pane__content,
+    .govuk-scroll-pane__content[tabindex] {
+      // Don't allow overflow when printing, as this cuts off the pane's contents
+      overflow-x: visible;
+
+      // Try and coerce child elements to not extend past the width of the
+      // container. `border-box` includes the child's own padding in the
+      // constrained width
+      > * {
+        box-sizing: border-box;
+        max-width: 100%;
+        height: auto;
+      }
+    }
+  }
+}

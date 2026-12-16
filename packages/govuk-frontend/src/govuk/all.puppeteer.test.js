@@ -76,6 +76,7 @@ describe('GOV.UK Frontend', () => {
         'NotificationBanner',
         'PasswordInput',
         'Radios',
+        'ScrollPane',
         'ServiceNavigation',
         'SkipLink',
         'Tabs'
