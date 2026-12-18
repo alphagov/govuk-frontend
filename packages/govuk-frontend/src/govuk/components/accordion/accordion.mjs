@@ -182,9 +182,7 @@ export class Accordion extends ConfigurableComponent {
    * @param {number} index - Section index
    */
   constructHeaderMarkup($header, index) {
-    const $span = $header.querySelector(`.${this.sectionButtonClass}`)
     const $heading = $header.querySelector(`.${this.sectionHeadingClass}`)
-    const $summary = $header.querySelector(`.${this.sectionSummaryClass}`)
 
     if (!$heading) {
       throw new ElementError({
@@ -192,6 +190,8 @@ export class Accordion extends ConfigurableComponent {
         identifier: `Section heading (\`.${this.sectionHeadingClass}\`)`
       })
     }
+
+    const $span = $header.querySelector(`.${this.sectionButtonClass}`)
 
     if (!$span) {
       throw new ElementError({
@@ -229,9 +229,8 @@ export class Accordion extends ConfigurableComponent {
     $headingText.appendChild($headingTextFocus)
     // Span could contain HTML elements
     // (see https://www.w3.org/TR/2011/WD-html5-20110525/content-models.html#phrasing-content)
-    Array.from($span.childNodes).forEach(($child) =>
+    for (const $child of Array.from($span.childNodes))
       $headingTextFocus.appendChild($child)
-    )
 
     // Create container for show / hide icons and text.
     const $showHideToggle = createElement('span', {
@@ -269,6 +268,7 @@ export class Accordion extends ConfigurableComponent {
     $button.appendChild($headingText)
     $button.appendChild(this.getButtonPunctuationEl())
 
+    const $summary = $header.querySelector(`.${this.sectionSummaryClass}`)
     // If summary content exists add to DOM in correct order
     if ($summary) {
       // Create a new `span` element and copy the summary line content from the
@@ -289,9 +289,8 @@ export class Accordion extends ConfigurableComponent {
       }
 
       // Copy original contents of summary to the new summary span
-      Array.from($summary.childNodes).forEach(($child) =>
+      for (const $child of Array.from($summary.childNodes))
         $summarySpanFocus.appendChild($child)
-      )
 
       // Replace the original summary `div` with the new summary `span`
       $summary.remove()

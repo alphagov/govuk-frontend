@@ -23,7 +23,7 @@ describe('getComponentFixtures', () => {
     const componentName = 'accordion'
     const { fixtures } = await getComponentFixtures(componentName)
 
-    fixtures.forEach((fixture) =>
+    for (const fixture of fixtures)
       expect(fixture).toEqual(
         expect.objectContaining({
           name: expect.any(String),
@@ -32,6 +32,5 @@ describe('getComponentFixtures', () => {
           html: expect.any(String)
         })
       )
-    )
   })
 })

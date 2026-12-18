@@ -268,7 +268,7 @@ function renderCommentFooter({ context, commit }) {
  * @returns {string} The GitHub Markdown table as a string.
  */
 function renderTable(headers, rows) {
-  if (!rows.every((row) => row.length === headers.length)) {
+  if (rows.some((row) => row.length !== headers.length)) {
     throw new Error(
       'All rows must have the same number of elements as the headers.'
     )

@@ -27,9 +27,6 @@ export class SkipLink extends Component {
   constructor($root) {
     super($root)
 
-    const hash = this.$root.hash
-    const href = this.$root.getAttribute('href') ?? ''
-
     // Return early for external URLs or links to other pages
     if (
       this.$root.origin !== window.location.origin ||
@@ -38,6 +35,8 @@ export class SkipLink extends Component {
       return
     }
 
+    const hash = this.$root.hash
+    const href = this.$root.getAttribute('href') ?? ''
     const linkedElementId = hash.replace('#', '')
 
     // Check link path matching current page

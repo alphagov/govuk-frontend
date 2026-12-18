@@ -22,7 +22,10 @@ export async function download() {
   const previousVersions = cache.getInstalledBrowsers()
 
   // Download latest browser (unless cached)
-  if (!previousVersions.some((version) => version.buildId === buildId)) {
+  const isBuildAlreadyInstalled = previousVersions.some(
+    (version) => version.buildId === buildId
+  )
+  if (!isBuildAlreadyInstalled) {
     await cache.clear()
 
     // Install into cache directory

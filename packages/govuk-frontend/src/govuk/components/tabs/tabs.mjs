@@ -60,9 +60,6 @@ export class Tabs extends Component {
     this.boundOnHashChange = this.onHashChange.bind(this)
 
     const $tabList = this.$root.querySelector('.govuk-tabs__list')
-    const $tabListItems = this.$root.querySelectorAll(
-      'li.govuk-tabs__list-item'
-    )
 
     if (!$tabList) {
       throw new ElementError({
@@ -70,6 +67,10 @@ export class Tabs extends Component {
         identifier: 'List (`<ul class="govuk-tabs__list">`)'
       })
     }
+
+    const $tabListItems = this.$root.querySelectorAll(
+      'li.govuk-tabs__list-item'
+    )
 
     if ($tabListItems.length === 0) {
       throw new ElementError({

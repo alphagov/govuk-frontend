@@ -105,9 +105,11 @@ describe('/components/accordion', () => {
         await page.click('.govuk-accordion__show-all')
 
         const firstSectionHeaderButtonExpanded = await page.evaluate(() =>
+          // We need the button within the first section,
+          // not the first 'button within a section'
+          // eslint-disable-next-line unicorn/better-dom-traversing
           document.body
-            .querySelectorAll('.govuk-accordion__section')
-            .item(0)
+            .querySelector('.govuk-accordion__section')
             .querySelector('.govuk-accordion__section-button')
             .getAttribute('aria-expanded')
         )

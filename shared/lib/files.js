@@ -183,14 +183,14 @@ function getFileSizeComparison(headFiles, baseFiles) {
   })
 
   // Look for additions
-  headFiles.forEach((file) => {
+  for (const file of headFiles) {
     if (!findFileSizeRow(baseFiles, file)) {
       comparedFileSizes.push({
         ...file,
         percentage: 'New file'
       })
     }
-  })
+  }
 
   // Remove null rows before returning
   return comparedFileSizes.filter((file) => file)

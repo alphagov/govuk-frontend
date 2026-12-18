@@ -63,7 +63,7 @@ async function axe(page, overrides = {}) {
   const report = await reporter.options(options).analyze()
 
   // Add preview URL to report violations
-  report.violations.forEach((violation) => {
+  for (const violation of report.violations) {
     const { pathname } = new URL(page.url())
 
     // Replace file:// URLs with Review app
@@ -80,7 +80,7 @@ async function axe(page, overrides = {}) {
      * ```
      */
     violation.helpUrl += `\n${previewUrl}`
-  })
+  }
 
   return report
 }
@@ -175,9 +175,10 @@ async function render(page, componentName, renderOptions, browserOptions) {
         try {
           // Loop and initialise all $roots or use default
           // selector `null` return value when none found
-          ;($roots.length > 0 ? $roots : [null]).forEach(
-            ($root) => new namespace[exportName]($root, config)
-          )
+          for (const $root of $roots.length > 0 ? $roots : [null]) {
+            // eslint-disable-next-line no-new -- We don't need to keep track of the instantiated object
+            new namespace[exportName]($root, config)
+          }
         } catch ({ name, message }) {
           return { name, message }
         }

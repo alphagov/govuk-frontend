@@ -150,7 +150,6 @@ function getChangelogLines() {
 function getChangelogLineIndexes(changelogLines, heading = undefined) {
   // Build regex for finding the correct heading in the changelog
   // If a heading hasn't been passed to the function, use 'Unreleased'
-  const defaultHeadingRegex = '\\d+\\.\\d+\\.\\d+(-.+\\.\\d+)?'
   const headingRegex = heading
     ? heading.replaceAll('.', '\\.').replace('v', '')
     : 'Unreleased'
@@ -164,6 +163,7 @@ function getChangelogLineIndexes(changelogLines, heading = undefined) {
     throw new Error(processingErrorMessage)
   }
 
+  const defaultHeadingRegex = '\\d+\\.\\d+\\.\\d+(-.+\\.\\d+)?'
   const endIndex = findIndexOfFirstMatchingLine(
     changelogLines,
     buildHeadingRegexQuery(defaultHeadingRegex),
