@@ -10,6 +10,13 @@ import { isObject } from './common/index.mjs'
 const nestedPlaceholder = /%{[^%}]+%{/g
 
 /**
+ * Regular expression matching a placeholder
+ *
+ * Placeholders can only contain alphanumeric characters, `_` or `-`
+ */
+const placeholder = /%{(.[\w-]+)}/g
+
+/**
  * Internal support for selecting messages to render, with placeholder
  * interpolation and locale-aware number formatting and pluralisation
  *
@@ -67,9 +74,8 @@ export class I18n {
     }
 
     if (typeof translation === 'string') {
-      // Check for ${} placeholders in the translation string
-      // eslint-disable-next-line @typescript-eslint/prefer-regexp-exec
-      if (translation.match(/%{(.\S+)}/)) {
+      // Check for placeholders in the translation string
+      if (translation.match(placeholder)) {
         if (!options) {
           throw new Error(
             'i18n: cannot replace placeholders in string if no option data provided'
@@ -109,7 +115,7 @@ export class I18n {
         : undefined
 
     return translationString.replace(
-      /%{(.\S+)}/g,
+      placeholder,
 
       /**
        * Replace translation string placeholders
