@@ -81,11 +81,33 @@ describe('I18n', () => {
         )
       })
 
-      it('can lookup a placeholder value with non-alphanumeric key', () => {
+      it('throws an error if placeholders are nested', () => {
+        const i18n = new I18n({
+          price: '%{name, this item is %{value}', // Typo forgetting to close a placeholder
+          user: 'Their name is %{name%{age}}', // Actively trying to nest placeholders
+          noNesting: 'Their name is %{name%age}' // Not a nested placeholder
+        })
+        expect(() => i18n.t('price', { name: 'John' })).toThrow(
+          'Translation contains nested placeholders: `%{name, this item is %{value}`'
+        )
+        expect(() => i18n.t('user', { name: 'John' })).toThrow(
+          'Translation contains nested placeholders: `Their name is %{name%{age}}'
+        )
+        expect(() => i18n.t('noNesting', { name: 'John' })).not.toThrow()
+      })
+
+      it('can lookup a placeholder value with a `-`', () => {
         const i18n = new I18n({
           age: 'My age is %{current-age}'
         })
         expect(i18n.t('age', { 'current-age': 55 })).toBe('My age is 55')
+      })
+
+      it('can lookup a placeholder value with a `_`', () => {
+        const i18n = new I18n({
+          age: 'My age is %{current_age}'
+        })
+        expect(i18n.t('age', { current_age: 55 })).toBe('My age is 55')
       })
 
       it('can lookup a placeholder value with reserved name as key', () => {
@@ -93,6 +115,15 @@ describe('I18n', () => {
           age: 'My age is %{valueOf}'
         })
         expect(i18n.t('age', { valueOf: 55 })).toBe('My age is 55')
+      })
+
+      it('ignores placeholders that contain characters that are not alphanumeric, `_` or `-`', () => {
+        const i18n = new I18n({
+          age: 'My age is %{current.age}'
+        })
+        expect(i18n.t('age', { 'current.age': 55 })).toBe(
+          'My age is %{current.age}'
+        )
       })
 
       it('throws an expected error if placeholder key with reserved name is not present in options', () => {
@@ -156,19 +187,6 @@ describe('I18n', () => {
         expect(i18n.t('nameString', { aVeryLongPlaceholderName: 'Bob' })).toBe(
           'Hi Bob. Bob, it sure is nice to meet you.'
         )
-      })
-
-      it('nested placeholder only resolves with a matching key', () => {
-        const i18n = new I18n({
-          nameString: 'Their name is %{name%{age}}'
-        })
-        expect(
-          i18n.t('nameString', {
-            name: 'Andrew',
-            age: 55,
-            'name%{age}': 'Testing'
-          })
-        ).toBe('Their name is Testing')
       })
 
       it('handles placeholder-style text within options values', () => {

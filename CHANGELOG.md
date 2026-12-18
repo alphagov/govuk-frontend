@@ -103,6 +103,7 @@ We've made fixes to GOV.UK Frontend in the following pull requests:
 - [#7672: Fix long text strings not wrapping in Summary card titles](https://github.com/alphagov/govuk-frontend/pull/7672) – thanks to @DannyPayne-CH for reporting this issue
 - [#7704: Use input-border for colour of checkbox and radio input elements](https://github.com/alphagov/govuk-frontend/pull/7704)
 - [#7713: Add OPMC to organisation colour palette](https://github.com/alphagov/govuk-frontend/pull/7713)
+- [#7730: Stengthen constraints on placeholder names in `I18n`](https://github.com/alphagov/govuk-frontend/pull/7730)
 
 ## v6.6.0 (Feature release)
 

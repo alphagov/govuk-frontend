@@ -1,6 +1,22 @@
 import { isObject } from './common/index.mjs'
 
 /**
+ * Regular expression matching a nested placeholder
+ *
+ * Characted class negates both:
+ * - `%` to avoid expression being polynomial
+ * - `}` to break when a placeholder is closed appropriately
+ */
+const nestedPlaceholder = /%{[^%}]+%{/g
+
+/**
+ * Regular expression matching a placeholder
+ *
+ * Placeholders can only contain alphanumeric characters, `_` or `-`
+ */
+const placeholder = /%{(.[\w-]+)}/g
+
+/**
  * Internal support for selecting messages to render, with placeholder
  * interpolation and locale-aware number formatting and pluralisation
  *
@@ -58,9 +74,8 @@ export class I18n {
     }
 
     if (typeof translation === 'string') {
-      // Check for ${} placeholders in the translation string
-      // eslint-disable-next-line @typescript-eslint/prefer-regexp-exec
-      if (translation.match(/%{(.\S+)}/)) {
+      // Check for placeholders in the translation string
+      if (translation.match(placeholder)) {
         if (!options) {
           throw new Error(
             'i18n: cannot replace placeholders in string if no option data provided'
@@ -88,13 +103,19 @@ export class I18n {
    * @returns {string} The translation string to output, with $\{\} placeholders replaced
    */
   replacePlaceholders(translationString, options) {
+    if (translationString.match(nestedPlaceholder)) {
+      throw new Error(
+        `i18n: Translation contains nested placeholders: \`${translationString}\``
+      )
+    }
+
     const formatter =
       Intl.NumberFormat.supportedLocalesOf(this.locale).length > 0
         ? new Intl.NumberFormat(this.locale)
         : undefined
 
     return translationString.replace(
-      /%{(.\S+)}/g,
+      placeholder,
 
       /**
        * Replace translation string placeholders
