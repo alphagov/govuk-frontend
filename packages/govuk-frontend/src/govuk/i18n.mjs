@@ -1,6 +1,15 @@
 import { isObject } from './common/index.mjs'
 
 /**
+ * Regular expression matching a nested placeholder
+ *
+ * Characted class negates both:
+ * - `%` to avoid expression being polynomial
+ * - `}` to break when a placeholder is closed appropriately
+ */
+const nestedPlaceholder = /%{[^%}]+%{/g
+
+/**
  * Internal support for selecting messages to render, with placeholder
  * interpolation and locale-aware number formatting and pluralisation
  *
@@ -88,6 +97,12 @@ export class I18n {
    * @returns {string} The translation string to output, with $\{\} placeholders replaced
    */
   replacePlaceholders(translationString, options) {
+    if (translationString.match(nestedPlaceholder)) {
+      throw new Error(
+        `i18n: Translation contains nested placeholders: \`${translationString}\``
+      )
+    }
+
     const formatter =
       Intl.NumberFormat.supportedLocalesOf(this.locale).length > 0
         ? new Intl.NumberFormat(this.locale)
