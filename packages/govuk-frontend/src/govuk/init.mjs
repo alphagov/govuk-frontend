@@ -10,6 +10,7 @@ import { FileUpload } from './components/file-upload/file-upload.mjs'
 import { NotificationBanner } from './components/notification-banner/notification-banner.mjs'
 import { PasswordInput } from './components/password-input/password-input.mjs'
 import { Radios } from './components/radios/radios.mjs'
+import { ScrollPane } from './components/scroll-pane/scroll-pane.mjs'
 import { ServiceNavigation } from './components/service-navigation/service-navigation.mjs'
 import { SkipLink } from './components/skip-link/skip-link.mjs'
 import { Tabs } from './components/tabs/tabs.mjs'
@@ -66,6 +67,7 @@ function initAll(scopeOrConfig = {}) {
     [NotificationBanner, config.notificationBanner],
     [PasswordInput, config.passwordInput],
     [Radios],
+    [ScrollPane],
     [ServiceNavigation],
     [SkipLink],
     [Tabs]
