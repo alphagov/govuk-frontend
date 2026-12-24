@@ -82,10 +82,10 @@
     background-color: base.govuk-functional-colour(body-background);
   }
 
-  // required because disabling pointer events
-  // on the button means that the cursor style
-  // be applied on the button itself
+  // The disabled button ignores pointer events, so set the cursor and
+  // prevent text selection on the wrapper.
   .govuk-file-upload-wrapper--disabled {
+    user-select: none;
     cursor: not-allowed;
   }
 
@@ -144,7 +144,9 @@
       background-color: $govuk-secondary-button-colour;
     }
 
-    &:hover {
+    // Hovering or pressing the label can also trigger these states on
+    // the associated button, even when it is disabled.
+    &:not(:disabled):hover {
       border-style: dashed;
       border-color: $drop-zone-hover-border-colour;
 
@@ -157,8 +159,8 @@
       }
     }
 
-    &:active,
-    &:focus {
+    &:not(:disabled):active,
+    &:not(:disabled):focus {
       @include base.govuk-focused-form-input;
       border-style: solid;
       border-color: base.govuk-functional-colour(input-border);
@@ -193,9 +195,9 @@
       background-color: $empty-status-background-colour;
     }
 
-    &:hover,
-    &:focus,
-    &:active {
+    &:not(:disabled):hover,
+    &:not(:disabled):focus,
+    &:not(:disabled):active {
       background-color: $drop-zone-focus-background-colour;
 
       .govuk-file-upload-button__status {
