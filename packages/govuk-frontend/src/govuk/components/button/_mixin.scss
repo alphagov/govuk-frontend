@@ -2,6 +2,7 @@
 /// @group components/button
 ////
 
+@use "sass:map";
 @use "../../base";
 
 /// @access private
@@ -194,6 +195,11 @@
     &:visited,
     &:active,
     &:hover {
+      // Keep inverse buttons readable in browsers without CSS custom properties.
+      @if $inverse-text-colour == base.govuk-functional-colour(brand) {
+        color: base.govuk-resolve-colour(map.get(base.$govuk-functional-colours, brand));
+      }
+
       color: $inverse-text-colour;
     }
 
