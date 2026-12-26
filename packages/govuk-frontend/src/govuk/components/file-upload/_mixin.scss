@@ -5,11 +5,8 @@
   // The File upload component includes the GOV.UK Button component (secondary variant).
   // Since the user may be interacting with the wider file drop area, we need to re-implement certain
   // behaviours like hovering.
-
-  // Since we dont have a way of referencing the internal variables, copy them for now from:
-  // https://github.com/alphagov/govuk-frontend/blob/v6.6.0/packages/govuk-frontend/src/govuk/components/button/_mixin.scss#L15-L18
-  $govuk-secondary-button-colour: base.govuk-colour("black", $variant: "tint-95");
-  $govuk-secondary-button-hover-colour: base.govuk-colour("black", $variant: "tint-80");
+  $govuk-secondary-button-colour: base.govuk-functional-colour(secondary-button);
+  $govuk-secondary-button-hover-colour: base.govuk-functional-colour(secondary-button-hover);
 
   // Component specific variables
   $component-padding: base.govuk-spacing(1);

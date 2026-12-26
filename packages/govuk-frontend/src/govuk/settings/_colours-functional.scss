@@ -123,6 +123,67 @@ $govuk-default-functional-colours: (
     "surface-border": (
       name: "blue",
       variant: "tint-50"
+    ),
+    // Buttons
+    "button": (
+        name: "green"
+      ),
+    "button-hover": (
+      name: "green",
+      variant: "shade-25"
+    ),
+    "button-text": (
+      name: "white"
+    ),
+    "button-shadow": (
+      name: "green",
+      variant: "shade-50"
+    ),
+    // Secondary button
+    "secondary-button": (
+        name: "black",
+        variant: "tint-95"
+      ),
+    "secondary-button-hover": (
+      name: "black",
+      variant: "tint-80"
+    ),
+    "secondary-button-text": (
+      ref: "text"
+    ),
+    "secondary-button-shadow": (
+      name: "black",
+      variant: "tint-50"
+    ),
+    // Warning button
+    "warning-button": (
+        name: "red"
+      ),
+    "warning-button-hover": (
+      name: "red",
+      variant: "shade-25"
+    ),
+    "warning-button-text": (
+      name: "white"
+    ),
+    "warning-button-shadow": (
+      name: "red",
+      variant: "shade-50"
+    ),
+    // Inverse button
+    "inverse-button": (
+        name: "white"
+      ),
+    "inverse-button-hover": (
+      name: "blue",
+      variant: "tint-95"
+    ),
+    "inverse-button-text": (
+      ref: "brand"
+    ),
+    "inverse-button-shadow": (
+      name: "blue",
+      variant: "shade-50"
     )
   )
 );
