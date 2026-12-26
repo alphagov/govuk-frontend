@@ -57,7 +57,8 @@ This will run the following checks:
 1. [EditorConfig](https://editorconfig.org)
 2. [Prettier](https://prettier.io)
 3. [ESLint](https://eslint.org)
-4. [Stylelint](https://stylelint.io) (using [GDS Stylelint Config](https://github.com/alphagov/stylelint-config-gds))
+4. [TypeScript](https://www.typescriptlang.org)
+5. [Stylelint](https://stylelint.io) (using [GDS Stylelint Config](https://github.com/alphagov/stylelint-config-gds))
 
 Where possible, issues will be fixed automatically on `git commit` using [Husky](https://typicode.github.io/husky/) and [`.lintstagedrc.js`](/.lintstagedrc.js).
 
@@ -94,6 +95,16 @@ npm run lint:js
 ```
 
 See [JavaScript Coding Standards](/docs/contributing/coding-standards/js.md#formatting-and-linting) for details.
+
+### Running only type checks
+
+```shell
+npm run lint:types
+```
+
+This runs the TypeScript compiler against the projects referenced in [`tsconfig.json`](/tsconfig.json). It checks JavaScript as well as TypeScript: [`tsconfig.base.json`](/tsconfig.base.json) enables `allowJs` and `checkJs`, so type information in JSDoc comments is checked too.
+
+Use this check when you change JavaScript or JSDoc types.
 
 ## Unit and functional tests with Node.js
 
