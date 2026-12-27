@@ -38,7 +38,7 @@ If you need help with fixing an error or a warning, leave a note in your pull re
 
 ## 3. Check your changes in the ‘review app’
 
-In your project folder, run `npm start`, then go to [http://localhost:3000/]([http://localhost:3000/]) in your browser to open the 'review app'.
+In your project folder, run `npm start`, then go to [http://localhost:3000/](http://localhost:3000/) in your browser to open the 'review app'.
 
 Check that:
 
@@ -52,7 +52,7 @@ You should add an example to the review app if the existing examples do not refl
 1. Open `packages/govuk-frontend/src/govuk/components/<COMPONENT>/<COMPONENT>.yaml`, where `<COMPONENT>` is the component you've changed.
 2. Add or update examples in the `examples` list.
 
-If you've created a new component, create a new `packages/govuk-frontend/src/govuk/<COMPONENT>/<COMPONENT>.yaml` file instead, where `<COMPONENT>` is the name of the component you've created.
+If you've created a new component, create a new `packages/govuk-frontend/src/govuk/components/<COMPONENT>/<COMPONENT>.yaml` file instead, where `<COMPONENT>` is the name of the component you've created.
 
 ## 4. Test in supported browsers and assistive technology
 
