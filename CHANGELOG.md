@@ -6,6 +6,10 @@ For advice on how to use these release notes, see [our guidance on staying up to
 
 ### New feature
 
+#### Add reference fixtures for the page template
+
+If you maintain a port of GOV.UK Frontend, you can compare your rendered page template with the default and customised examples in `govuk-frontend/dist/govuk/template-fixtures.json`.
+
 ### You can now reference other Functional colours when setting the Functional colour map
 
 You can use `ref` instead of `name` when changing the [`govuk-functional-colour` map](https://frontend.design-system.service.gov.uk/sass-api-reference/#govuk-functional-colours) to reference another Functional colour, rather than using one from the palette.
