@@ -104,7 +104,7 @@ We've made fixes to GOV.UK Frontend in the following pull requests:
 - [#7704: Use input-border for colour of checkbox and radio input elements](https://github.com/alphagov/govuk-frontend/pull/7704)
 - [#7713: Add OPMC to organisation colour palette](https://github.com/alphagov/govuk-frontend/pull/7713)
 - [#7730: Stengthen constraints on placeholder names in `I18n`](https://github.com/alphagov/govuk-frontend/pull/7730)
-- Restore conditional content in Checkboxes and Radios when a form is reset
+- [#7738: Restore conditional content when a form is reset](https://github.com/alphagov/govuk-frontend/pull/7738)
 
 ## v6.6.0 (Feature release)
 
