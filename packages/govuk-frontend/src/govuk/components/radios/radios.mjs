@@ -37,6 +37,12 @@ export class Radios extends Component {
 
     this.$inputs = $inputs
 
+    // The reset event fires before the browser restores the checked states.
+    // Reuse the same listener so each form only schedules one update.
+    const handleReset = () => {
+      window.setTimeout(() => this.syncAllConditionalReveals(), 0)
+    }
+
     this.$inputs.forEach(($input) => {
       const targetId = $input.getAttribute('data-aria-controls')
 
@@ -57,6 +63,7 @@ export class Radios extends Component {
       // so that the relationship is exposed in the AOM
       $input.setAttribute('aria-controls', targetId)
       $input.removeAttribute('data-aria-controls')
+      $input.form?.addEventListener('reset', handleReset)
     })
 
     // When the page is restored after navigating 'back' in some browsers the

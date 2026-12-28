@@ -81,6 +81,39 @@ describe('Radios', () => {
     })
 
     describe('when JavaScript is available', () => {
+      it('restores the conditional reveal when the form is reset', async () => {
+        await render(
+          page,
+          'radios',
+          examples['with conditional item checked'],
+          {
+            beforeInitialisation($root) {
+              const $form = document.createElement('form')
+              $root.before($form)
+              $form.append($root)
+            }
+          }
+        )
+
+        const $inputs = await page.$$('.govuk-radios__input')
+        const $conditional = await page.$(
+          `[id="${await getAttribute($inputs[0], 'aria-controls')}"]`
+        )
+
+        await $inputs[1].click()
+        expect(await isVisible($conditional)).toBe(false)
+
+        await $inputs[0].evaluate(($input) => {
+          $input.closest('form')?.reset()
+          return new Promise((resolve) => {
+            window.setTimeout(resolve, 0)
+          })
+        })
+
+        expect(await getProperty($inputs[0], 'checked')).toBe(true)
+        expect(await isVisible($conditional)).toBe(true)
+      })
+
       describe('with conditional item checked', () => {
         let $component
         let $inputs

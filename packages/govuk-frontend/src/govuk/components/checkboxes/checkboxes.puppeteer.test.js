@@ -85,6 +85,35 @@ describe('Checkboxes', () => {
     })
 
     describe('when JavaScript is available', () => {
+      it('restores the conditional reveal when the form is reset', async () => {
+        await render(page, 'checkboxes', examples['with pre-checked values'], {
+          beforeInitialisation($root) {
+            const $form = document.createElement('form')
+            $root.before($form)
+            $form.append($root)
+          }
+        })
+
+        const $inputs = await page.$$('.govuk-checkboxes__input')
+        const $conditional = await page.$(
+          `[id="${await getAttribute($inputs[0], 'aria-controls')}"]`
+        )
+
+        await $inputs[0].click()
+        expect(await isVisible($conditional)).toBe(false)
+
+        await $inputs[0].evaluate(($input) => {
+          $input.closest('form')?.reset()
+          return new Promise((resolve) => {
+            window.setTimeout(resolve, 0)
+          })
+        })
+
+        expect(await getProperty($inputs[0], 'checked')).toBe(true)
+        expect(await isVisible($conditional)).toBe(true)
+        expect(await getAttribute($inputs[0], 'aria-expanded')).toBe('true')
+      })
+
       describe('with conditional item checked', () => {
         let $component
         let $inputs
