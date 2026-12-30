@@ -23,7 +23,7 @@
     "axe-core": "^4.14.0",
     "cheerio": "^1.2.0",
     "govuk-frontend": "*",
-    "jest-axe": "^11.0.0",
+    "jest-axe": "^12.0.0-beta.0",
     "jest-dev-server": "^11.0.0",
     "jest-environment-jsdom": "^30.5.2",
     "jest-environment-node-single-context": "^29.4.0",
