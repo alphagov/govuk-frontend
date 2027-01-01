@@ -69,8 +69,8 @@
     "get-version": "echo $npm_package_version"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.13",
-    "@babel/preset-env": "^7.29.14",
+    "@babel/core": "^7.29.21",
+    "@babel/preset-env": "^7.29.20",
     "@govuk-frontend/config": "*",
     "@govuk-frontend/helpers": "*",
     "@govuk-frontend/lib": "*",
